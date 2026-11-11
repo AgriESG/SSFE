@@ -114,8 +114,8 @@ The /optimise-basket endpoint runs a three-stage pipeline:
 
   Stage 2 — Supply Pressure Index
   Attaches a supply stability score to each candidate derived from
-  AHDB UK cereal balance sheet data. Captures upstream agricultural
-  supply conditions that predict retail price movements 6-8 weeks ahead.
+  AHDB UK cereal balance sheet data. Measures how tight upstream supply
+  is relative to its own history; it is not a retail price forecast.
 
   Stage 3 — Pareto Optimisation Engine
   Filters candidates to the Pareto-efficient frontier across four

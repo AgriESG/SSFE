@@ -969,8 +969,8 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
           ),
           const SizedBox(height: 6),
           const Text(
-            'How tight UK supply is right now. Higher means tighter, which '
-            'tends to feed through to shelf prices later.',
+            'How tight UK cereal supply is right now, compared with its own '
+            'history. Higher means tighter.',
             style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
           ),
           if (_isDetailed) ...[

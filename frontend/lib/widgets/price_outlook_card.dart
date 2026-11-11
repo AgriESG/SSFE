@@ -272,7 +272,7 @@ class PriceOutlookTeaser extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '$category prices $direction — expect a shelf effect over $lo-$hi wks',
+                    '$category feed costs $direction — historically led farm-gate prices by $lo-$hi wks',
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
