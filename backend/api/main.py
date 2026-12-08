@@ -284,8 +284,8 @@ def get_data():
             _prices["aldi_price_per_kg"]
             .fillna(_prices["asda_price_per_kg"])
             .fillna(_prices["tesco_price_per_kg"])
-            .fillna(0.0)
         )
+        # Foods with no retailer price stay NaN (reported as null), never 0.0.
 
         # Score normalisation bounds
         # Note: column is 'Carbon' in updated dataset (was 'Carbon_footprint')
@@ -295,7 +295,10 @@ def get_data():
             "land":    (_foods["Land"].min(),    _foods["Land"].max()),
             "protein": (_foods["Protein"].min(), _foods["Protein"].max()),
             "fibre":   (_foods["Fibre"].min(),   _foods["Fibre"].max()),
-            "price":   (_prices["best_price_per_kg"].min(), _prices["best_price_per_kg"].max()),
+            # Lower bound fixed at 0.0. Missing prices used to be filled with
+            # 0.0, which made 0.0 the minimum; fixing it here keeps every cost
+            # score identical now that missing prices are left empty.
+            "price":   (0.0, _prices["best_price_per_kg"].max()),
         }
 
         # Build food lookup dict for realism filter
@@ -513,7 +516,9 @@ def get_food_by_id(food_id: str):
         return None, None
     row = row.iloc[0]
     p_row = prices[prices["food_id"] == food_id]
-    price = float(p_row["best_price_per_kg"].iloc[0]) if not p_row.empty else None
+    price = None
+    if not p_row.empty and pd.notna(p_row["best_price_per_kg"].iloc[0]):
+        price = float(p_row["best_price_per_kg"].iloc[0])
     return row, price
 
 
@@ -572,7 +577,8 @@ def get_food(food_id: str):
             "water_litres":   float(row["Water"]),
             "land_m2":        float(row["Land"]),
         },
-        "price_per_kg_gbp": float(price) if price else 0.0,
+        "price_per_kg_gbp": price,
+        "price_available":  price is not None,
         "scores": scores,
     }
 
@@ -599,7 +605,8 @@ def calculate_impact(request: BasketRequest):
             "food_name":  str(row["Food_name"]),
             "role":       str(row["role_norm"]),
             **scores,
-            "price_per_kg": float(price) if price else 0.0,
+            "price_per_kg": price,
+            "price_available": price is not None,
         })
 
     avg_env  = round(np.mean([i["env"] for i in items]), 2)
@@ -612,6 +619,7 @@ def calculate_impact(request: BasketRequest):
         "avg_nutrition_score": avg_nut,
         "avg_cost_score":      avg_cost,
         "items":               items,
+        "items_without_price": [i["food_id"] for i in items if not i["price_available"]],
         "not_found":           [u["input"] for u in unmatched],
         "resolved_items":      resolved,
         "unmatched":           unmatched,
