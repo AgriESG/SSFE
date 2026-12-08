@@ -591,26 +591,31 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              _bannerStat(
-                _carbonLine,
-                'Carbon',
-                HugeIcons.strokeRoundedAnalyticsDown,
-              ),
-              const SizedBox(width: 12),
-              _bannerStat(
-                _costLine,
-                'Weekly cost',
-                HugeIcons.strokeRoundedPiggyBank,
-              ),
-              const SizedBox(width: 12),
-              _bannerStat(
-                '$_activeSwaps',
-                _activeSwaps == 1 ? 'Swap' : 'Swaps',
-                HugeIcons.strokeRoundedExchange01,
-              ),
-            ],
+          // IntrinsicHeight + stretch keeps the three tiles the same height
+          // when one label wraps onto a second line.
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _bannerStat(
+                  _carbonLine,
+                  'Carbon',
+                  HugeIcons.strokeRoundedAnalyticsDown,
+                ),
+                const SizedBox(width: 12),
+                _bannerStat(
+                  _costLine,
+                  'Weekly cost',
+                  HugeIcons.strokeRoundedPiggyBank,
+                ),
+                const SizedBox(width: 12),
+                _bannerStat(
+                  '$_activeSwaps',
+                  _activeSwaps == 1 ? 'Swap' : 'Swaps',
+                  HugeIcons.strokeRoundedExchange01,
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -626,6 +631,7 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             HugeIcon(
               icon: icon,
