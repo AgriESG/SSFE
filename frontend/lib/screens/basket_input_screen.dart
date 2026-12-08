@@ -535,7 +535,7 @@ class _BasketInputScreenState extends State<BasketInputScreen>
         children: [
           const SectionHeader(
             title: 'Paste Your List',
-            subtitle: 'Paste your grocery list below — one item per line',
+            subtitle: 'Paste your grocery list below, one item per line',
           ),
           TextField(
             controller: _pasteController,

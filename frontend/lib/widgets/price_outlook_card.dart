@@ -75,7 +75,7 @@ class PriceOutlookCard extends StatelessWidget {
             const SizedBox(height: 6),
             const Text(
               "Where a swap ingredient's cost is headed, based on a lead "
-              "indicator with a validated historical lag — not a forecast for "
+              "indicator with a validated historical lag, not a forecast for "
               'everything in your basket.',
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
@@ -87,7 +87,7 @@ class PriceOutlookCard extends StatelessWidget {
           if (isDetailed) ...[
             const SizedBox(height: 4),
             Text(
-              'Not yet tested for ${outlook.untestedCategories.join(', ')} — shown '
+              'Not yet tested for ${outlook.untestedCategories.join(', ')}. Shown '
               'only where a category has a completed backtest.',
               style: const TextStyle(
                 fontSize: 11,
@@ -161,7 +161,7 @@ class PriceOutlookCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 p.stale
-                    ? 'Feed price as of ${p.asOf} — not yet refreshed, may be out of date'
+                    ? 'Feed price as of ${p.asOf}. Not yet refreshed, so it may be out of date.'
                     : 'Feed price as of ${p.asOf}',
                 style: TextStyle(
                   fontSize: 10,

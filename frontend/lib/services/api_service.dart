@@ -711,7 +711,7 @@ class ApiService {
     if (comparison.nutritionGain >= _noiseBand) {
       insights.add(
         '💪 Nutrition score up '
-        '${comparison.nutritionGain.toStringAsFixed(0)} pts — '
+        '${comparison.nutritionGain.toStringAsFixed(0)} pts: '
         'better protein and fibre balance',
       );
     } else if (comparison.nutritionGain <= -_noiseBand) {
