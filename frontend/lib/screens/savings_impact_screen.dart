@@ -606,7 +606,8 @@ class _SavingsImpactScreenState extends State<SavingsImpactScreen>
           hugeIcon: HugeIcons.strokeRoundedAnalyticsUp,
           color: AppColors.success,
           changeText:
-              '${widget.result.substitutions.length} supply-ranked swaps',
+              '${widget.result.substitutions.length} supply-ranked '
+              '${widget.result.substitutions.length == 1 ? "swap" : "swaps"}',
           isPositive: _isGood(_basketGain),
         ),
       ],

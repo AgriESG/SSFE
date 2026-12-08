@@ -360,7 +360,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
               const SizedBox(width: 12),
               _heroStat(
                 '${widget.basket.length}',
-                'items',
+                widget.basket.length == 1 ? 'item' : 'items',
                 HugeIcons.strokeRoundedShoppingBasket01,
               ),
             ],

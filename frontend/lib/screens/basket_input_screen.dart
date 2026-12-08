@@ -726,8 +726,8 @@ class _BasketInputScreenState extends State<BasketInputScreen>
               children: [
                 Text(
                   totalCost > 0
-                      ? '${_basket.length} items · £${totalCost.toStringAsFixed(2)} · ${totalCarbon.toStringAsFixed(1)} kg CO₂'
-                      : '${_basket.length} items selected',
+                      ? '${_basket.length} ${_basket.length == 1 ? "item" : "items"} · £${totalCost.toStringAsFixed(2)} · ${totalCarbon.toStringAsFixed(1)} kg CO₂'
+                      : '${_basket.length} ${_basket.length == 1 ? "item" : "items"} selected',
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
