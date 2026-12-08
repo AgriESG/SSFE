@@ -425,8 +425,10 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
         ),
         MetricCard(
           label: 'Water Usage',
-          value: (_totalWater / 1000).toStringAsFixed(1),
-          unit: 'k litres',
+          value: _totalWater < 999.5
+              ? _totalWater.toStringAsFixed(0)
+              : '${(_totalWater / 1000).toStringAsFixed(1)}k',
+          unit: 'litres',
           hugeIcon: HugeIcons.strokeRoundedDroplet,
           color: AppColors.waterColor,
         ),
