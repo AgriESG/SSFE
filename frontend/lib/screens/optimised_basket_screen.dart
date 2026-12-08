@@ -1178,7 +1178,11 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
     if (lower.contains('broccoli')) return '🥦';
     if (lower.contains('sprout')) return '🥬';
     if (lower.contains('carrot')) return '🥕';
-    if (lower.contains('spinach') || lower.contains('lettuce')) return '🥬';
+    if (lower.contains('spinach') ||
+        lower.contains('lettuce') ||
+        lower.contains('kale')) {
+      return '🥬';
+    }
     return '🍽️';
   }
 }
