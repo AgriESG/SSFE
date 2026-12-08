@@ -217,7 +217,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       DietType.omnivore: {
         'emoji': '🍖',
         'title': 'Omnivore',
-        'desc': 'I eat everything — meat, fish, dairy, and plants',
+        'desc': 'I eat everything: meat, fish, dairy and plants',
       },
       DietType.pescatarian: {
         'emoji': '🐟',
@@ -232,7 +232,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       DietType.vegan: {
         'emoji': '🌱',
         'title': 'Vegan',
-        'desc': 'Fully plant-based — no animal products',
+        'desc': 'Fully plant-based, with no animal products',
       },
     };
     final info = dietInfo[diet]!;
@@ -438,7 +438,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         ),
         const SizedBox(height: 8),
         const Text(
-          'Tell us what matters most — we\'ll optimise your food choices around it.',
+          'Tell us what matters most. We\'ll optimise your food choices around it.',
           style: TextStyle(
             fontSize: 15,
             color: AppColors.textSecondary,

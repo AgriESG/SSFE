@@ -75,7 +75,7 @@ class PriceOutlookCard extends StatelessWidget {
             const SizedBox(height: 6),
             const Text(
               "Where a swap ingredient's cost is headed, based on a lead "
-              "indicator with a validated historical lag — not a forecast for "
+              "indicator with a validated historical lag, not a forecast for "
               'everything in your basket.',
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
@@ -87,7 +87,7 @@ class PriceOutlookCard extends StatelessWidget {
           if (isDetailed) ...[
             const SizedBox(height: 4),
             Text(
-              'Not yet tested for ${outlook.untestedCategories.join(', ')} — shown '
+              'Not yet tested for ${outlook.untestedCategories.join(', ')}. Shown '
               'only where a category has a completed backtest.',
               style: const TextStyle(
                 fontSize: 11,
@@ -161,7 +161,7 @@ class PriceOutlookCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 p.stale
-                    ? 'Feed price as of ${p.asOf} — not yet refreshed, may be out of date'
+                    ? 'Feed price as of ${p.asOf}. Not yet refreshed, so it may be out of date.'
                     : 'Feed price as of ${p.asOf}',
                 style: TextStyle(
                   fontSize: 10,
@@ -204,7 +204,11 @@ class PriceOutlookTeaser extends StatelessWidget {
         : first.category[0].toUpperCase() + first.category.substring(1);
     final lo = first.leadHorizonWeeks.isNotEmpty ? first.leadHorizonWeeks.first : 0;
     final hi = first.leadHorizonWeeks.length > 1 ? first.leadHorizonWeeks.last : lo;
-    final direction = flat ? 'holding steady' : (rising ? 'firming up' : 'easing');
+    // The validated signal ends at farm-gate. Feed cost to retail was tested
+    // and not supported, so the line never mentions shop prices.
+    final farmGateOutlook = flat
+        ? 'likely to hold steady'
+        : (rising ? 'likely to firm' : 'likely to ease');
 
     return GestureDetector(
       onTap: onTap,
@@ -272,7 +276,7 @@ class PriceOutlookTeaser extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '$category prices $direction — expect a shelf effect over $lo-$hi wks',
+                    '$category farm-gate prices $farmGateOutlook over $lo-$hi weeks (feed cost signal)',
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,

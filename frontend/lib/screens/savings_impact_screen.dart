@@ -606,7 +606,8 @@ class _SavingsImpactScreenState extends State<SavingsImpactScreen>
           hugeIcon: HugeIcons.strokeRoundedAnalyticsUp,
           color: AppColors.success,
           changeText:
-              '${widget.result.substitutions.length} supply-ranked swaps',
+              '${widget.result.substitutions.length} supply-ranked '
+              '${widget.result.substitutions.length == 1 ? "swap" : "swaps"}',
           isPositive: _isGood(_basketGain),
         ),
       ],
@@ -669,12 +670,13 @@ class _SavingsImpactScreenState extends State<SavingsImpactScreen>
     );
   }
 
-  /// Builds a weekly projection line whose direction word follows the sign of
-  /// the delta, and which says nothing when the delta is inside the noise band.
+  /// Builds a projection line whose direction word follows the sign of the
+  /// delta, and which says nothing when the delta is inside the noise band.
+  /// Score points describe this basket, not a weekly rate, so no "per week".
   String _weeklyLine(double delta, {required String better, required String worse}) {
-    if (delta.abs() < _noiseBand) return 'Broadly unchanged per week';
+    if (delta.abs() < _noiseBand) return 'Broadly unchanged';
     final magnitude = delta.abs().toStringAsFixed(0);
-    return '$magnitude pts ${delta > 0 ? better : worse} per week';
+    return '$magnitude pts ${delta > 0 ? better : worse}';
   }
 
   Widget _projectionRow(
@@ -997,7 +999,11 @@ class _SavingsImpactScreenState extends State<SavingsImpactScreen>
     if (lower.contains('broccoli')) return '🥦';
     if (lower.contains('sprout')) return '🥬';
     if (lower.contains('carrot')) return '🥕';
-    if (lower.contains('spinach') || lower.contains('lettuce')) return '🥬';
+    if (lower.contains('spinach') ||
+        lower.contains('lettuce') ||
+        lower.contains('kale')) {
+      return '🥬';
+    }
     return '🍽️';
   }
 }
