@@ -1,0 +1,14 @@
+# Lenient starting point: real errors only (pyflakes F, syntax E9).
+# Lint only; no formatter is configured or run. Tighten in a separate PR.
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[lint]
+select = ["F", "E9"]
+
+[lint.per-file-ignores]
+# Pre-existing findings in files under the "do not change scoring logic" rule.
+# Tracked in issue #24; remove each entry once that issue is resolved.
+"api/main.py" = ["F841"]
+"engines/behavioural_realism.py" = ["F841"]
+"engines/pareto_optimiser.py" = ["F401"]
