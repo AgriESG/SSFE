@@ -132,11 +132,13 @@ import asyncio
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional
 
 from services.data_loader import load_food_data
+from services.food_resolver import FoodResolver
 from engines.supply_pressure import (
     get_supply_pressure_index,
     FOOD_CATEGORY_WEIGHTS,
@@ -264,16 +266,18 @@ _score_bounds: dict = {}
 _food_lookup: dict = {}
 _supply_pressure: dict = {}
 _feed_series = None
+_resolver: Optional[FoodResolver] = None
 
 
 def get_data():
-    global _foods, _subs, _prices, _score_bounds, _food_lookup, _supply_pressure, _feed_series
+    global _foods, _subs, _prices, _score_bounds, _food_lookup, _supply_pressure, _feed_series, _resolver
 
     if _foods is None:
         _foods, _subs, _prices = load_food_data()
 
         _foods["role_norm"] = _foods["Role"].apply(normalise_role)
         _foods["name_lower"] = _foods["Food_name"].str.strip().str.lower()
+        _resolver = FoodResolver(list(zip(_foods["food_id"], _foods["Food_name"])))
 
         # Best price per kg: Aldi -> ASDA -> Tesco
         _prices["best_price_per_kg"] = (
@@ -493,6 +497,15 @@ def score_food_row(food_row: pd.Series, price_per_kg: Optional[float]) -> dict:
     }
 
 
+def _no_foods_response(unmatched: list[dict]) -> JSONResponse:
+    """404 when nothing in the basket resolved. `detail` stays a plain string
+    for existing clients; `unmatched` carries the did-you-mean lists."""
+    return JSONResponse(
+        status_code=404,
+        content={"detail": "No valid foods found in basket", "unmatched": unmatched},
+    )
+
+
 def get_food_by_id(food_id: str):
     foods, _, prices = get_data()
     row = foods[foods["food_id"] == food_id]
@@ -570,12 +583,15 @@ def calculate_impact(request: BasketRequest):
         raise HTTPException(status_code=400, detail="Basket cannot be empty")
 
     get_data()
-    items, not_found = [], []
+    resolved, unmatched = _resolver.resolve(request.basket)
+    if not resolved:
+        return _no_foods_response(unmatched)
+    items = []
 
-    for fid in request.basket:
+    for r in resolved:
+        fid = r["food_id"]
         row, price = get_food_by_id(fid)
         if row is None:
-            not_found.append(fid)
             continue
         scores = score_food_row(row, price)
         items.append({
@@ -585,9 +601,6 @@ def calculate_impact(request: BasketRequest):
             **scores,
             "price_per_kg": float(price) if price else 0.0,
         })
-
-    if not items:
-        raise HTTPException(status_code=404, detail="No valid foods found in basket")
 
     avg_env  = round(np.mean([i["env"] for i in items]), 2)
     avg_nut  = round(np.mean([i["nutrition"] for i in items]), 2)
@@ -599,7 +612,9 @@ def calculate_impact(request: BasketRequest):
         "avg_nutrition_score": avg_nut,
         "avg_cost_score":      avg_cost,
         "items":               items,
-        "not_found":           not_found,
+        "not_found":           [u["input"] for u in unmatched],
+        "resolved_items":      resolved,
+        "unmatched":           unmatched,
     }
 
 
@@ -622,21 +637,13 @@ def optimise_basket(request: BasketRequest):
     foods, subs, prices = get_data()
     prefs = request.user_preferences or {}
 
-    # Resolve basket items — accept food_id or name string
-    resolved_ids, not_found = [], []
-    for item in request.basket:
-        item_clean = item.strip()
-        if item_clean.upper() in foods["food_id"].values:
-            resolved_ids.append(item_clean.upper())
-        else:
-            match = foods[foods["name_lower"].str.contains(item_clean.lower(), na=False)]
-            if not match.empty:
-                resolved_ids.append(match.iloc[0]["food_id"])
-            else:
-                not_found.append(item_clean)
-
-    if not resolved_ids:
-        raise HTTPException(status_code=404, detail="No valid foods found in basket")
+    # Resolve basket items: exact food_id, or a high-confidence name match.
+    # Ambiguous or unknown names are reported, never scored as another food.
+    resolved, unmatched = _resolver.resolve(request.basket)
+    if not resolved:
+        return _no_foods_response(unmatched)
+    resolved_ids = [r["food_id"] for r in resolved]
+    not_found = [u["input"] for u in unmatched]
 
     # ── Basket scoring helpers ──────────────────────────────────────────────
 
@@ -971,6 +978,8 @@ def optimise_basket(request: BasketRequest):
         "items_scored":        len(resolved_ids),
         "substitutions_found": len(substitutions),
         "not_found":           not_found,
+        "resolved_items":      resolved,
+        "unmatched":           unmatched,
         # ── v0.3.0 new fields ──
         "supply_pressure_index": {
             "grain_pressure":        _supply_pressure.get("grain_pressure", {}),
