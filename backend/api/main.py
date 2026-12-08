@@ -429,6 +429,7 @@ def build_rationale(
     cost_d: float,
     nut_d: float,
     supply_clause: Optional[str],
+    prices_known: bool = True,
 ) -> str:
     """
     Compose the human-readable rationale.
@@ -441,6 +442,12 @@ def build_rationale(
     """
     # Signs follow the delta fields: positive is an improvement on that
     # dimension, negative a trade-off, so each figure reconciles directly.
+    #
+    # When either food has no retailer price its cost score is the neutral
+    # default, so the cost delta measures nothing and no price claim is made.
+    # Text only: the ranking still uses the delta.
+    if not prices_known:
+        cost_d = 0.0
     parts = []
     if env_d >= SCORE_CLAIM_THRESHOLD:
         parts.append(f"lower environmental impact (+{env_d:.0f} pts)")
@@ -788,7 +795,11 @@ def optimise_basket(request: BasketRequest):
             sub_stability=best.get("supply_stability"),
         )
 
-        rationale = build_rationale(env_d, cost_d, nut_d, supply_clause)
+        _, best_sub_price = get_food_by_id(str(best_sub_id))
+        rationale = build_rationale(
+            env_d, cost_d, nut_d, supply_clause,
+            prices_known=orig_price is not None and best_sub_price is not None,
+        )
 
         # ── Build substitution response ─────────────────────────────────────
         # Backward compatible fields preserved from v0.2.0
