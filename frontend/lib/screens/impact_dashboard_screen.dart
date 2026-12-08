@@ -353,14 +353,14 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
               ),
               const SizedBox(width: 12),
               _heroStat(
-                '£${_totalCost.toStringAsFixed(0)}',
+                '£${_totalCost.toStringAsFixed(2)}',
                 'total',
                 HugeIcons.strokeRoundedCoinsPound,
               ),
               const SizedBox(width: 12),
               _heroStat(
                 '${widget.basket.length}',
-                'items',
+                widget.basket.length == 1 ? 'item' : 'items',
                 HugeIcons.strokeRoundedShoppingBasket01,
               ),
             ],
@@ -425,14 +425,16 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
         ),
         MetricCard(
           label: 'Water Usage',
-          value: (_totalWater / 1000).toStringAsFixed(1),
-          unit: 'k litres',
+          value: _totalWater < 999.5
+              ? _totalWater.toStringAsFixed(0)
+              : '${(_totalWater / 1000).toStringAsFixed(1)}k',
+          unit: 'litres',
           hugeIcon: HugeIcons.strokeRoundedDroplet,
           color: AppColors.waterColor,
         ),
         MetricCard(
           label: 'Total Cost',
-          value: '£${_totalCost.toStringAsFixed(0)}',
+          value: '£${_totalCost.toStringAsFixed(2)}',
           unit: '/week',
           hugeIcon: HugeIcons.strokeRoundedCoinsPound,
           color: AppColors.costColor,

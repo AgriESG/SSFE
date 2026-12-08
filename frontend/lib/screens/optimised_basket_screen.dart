@@ -389,7 +389,14 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
                 result.supplyPressure!,
                 result.cropProvenance,
               ),
-            if (_feedOutlook != null && _feedOutlook!.pressures.isNotEmpty) ...[
+            // The feed signal is validated for pork only, so it is shown
+            // only when the basket contains a category it covers.
+            if (_feedOutlook != null &&
+                _feedOutlook!.pressures.keys.any(
+                  (c) =>
+                      result.cropProvenance?.supplyCategories.contains(c) ??
+                      false,
+                )) ...[
               const SizedBox(height: 12),
               PriceOutlookCard(outlook: _feedOutlook!, isDetailed: _isDetailed),
             ],
@@ -591,26 +598,31 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
             ),
           ),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              _bannerStat(
-                _carbonLine,
-                'Carbon',
-                HugeIcons.strokeRoundedAnalyticsDown,
-              ),
-              const SizedBox(width: 12),
-              _bannerStat(
-                _costLine,
-                'Weekly cost',
-                HugeIcons.strokeRoundedPiggyBank,
-              ),
-              const SizedBox(width: 12),
-              _bannerStat(
-                '$_activeSwaps',
-                _activeSwaps == 1 ? 'Swap' : 'Swaps',
-                HugeIcons.strokeRoundedExchange01,
-              ),
-            ],
+          // IntrinsicHeight + stretch keeps the three tiles the same height
+          // when one label wraps onto a second line.
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _bannerStat(
+                  _carbonLine,
+                  'Carbon',
+                  HugeIcons.strokeRoundedAnalyticsDown,
+                ),
+                const SizedBox(width: 12),
+                _bannerStat(
+                  _costLine,
+                  'Weekly cost',
+                  HugeIcons.strokeRoundedPiggyBank,
+                ),
+                const SizedBox(width: 12),
+                _bannerStat(
+                  '$_activeSwaps',
+                  _activeSwaps == 1 ? 'Swap' : 'Swaps',
+                  HugeIcons.strokeRoundedExchange01,
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -626,6 +638,7 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             HugeIcon(
               icon: icon,
@@ -969,8 +982,8 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
           ),
           const SizedBox(height: 6),
           const Text(
-            'How tight UK supply is right now. Higher means tighter, which '
-            'tends to feed through to shelf prices later.',
+            'How tight UK cereal supply is right now, compared with its own '
+            'history. Higher means tighter.',
             style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
           ),
           if (_isDetailed) ...[
@@ -1165,7 +1178,11 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
     if (lower.contains('broccoli')) return '🥦';
     if (lower.contains('sprout')) return '🥬';
     if (lower.contains('carrot')) return '🥕';
-    if (lower.contains('spinach') || lower.contains('lettuce')) return '🥬';
+    if (lower.contains('spinach') ||
+        lower.contains('lettuce') ||
+        lower.contains('kale')) {
+      return '🥬';
+    }
     return '🍽️';
   }
 }

@@ -523,33 +523,38 @@ class _BasketInputScreenState extends State<BasketInputScreen>
     );
   }
 
+  // The field sizes to its content inside a scroll view. An expanding field
+  // squeezed by the keyboard can end up shorter than its own padding, which
+  // pushed the text above the border and over the subtitle.
   Widget _buildPasteMode() {
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SectionHeader(
             title: 'Paste Your List',
-            subtitle: 'Paste your grocery list below — one item per line',
+            subtitle: 'Paste your grocery list below, one item per line',
           ),
-          Expanded(
-            child: TextField(
-              controller: _pasteController,
-              maxLines: null,
-              expands: true,
-              textAlignVertical: TextAlignVertical.top,
-              decoration: InputDecoration(
-                hintText: 'chicken breast\nmilk\nrice\ntomatoes\neggs\n...',
-                hintStyle: TextStyle(
-                  color: AppColors.textTertiary.withValues(alpha: 0.5),
-                ),
-                filled: true,
-                fillColor: AppColors.surfaceVariant,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
-                ),
+          TextField(
+            controller: _pasteController,
+            minLines: 6,
+            maxLines: null,
+            keyboardType: TextInputType.multiline,
+            textAlignVertical: TextAlignVertical.top,
+            decoration: InputDecoration(
+              hintText: 'chicken breast\nmilk\nrice\ntomatoes\neggs\n...',
+              hintStyle: TextStyle(
+                color: AppColors.textTertiary.withValues(alpha: 0.5),
+              ),
+              alignLabelWithHint: true,
+              contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              filled: true,
+              fillColor: AppColors.surfaceVariant,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: BorderSide.none,
               ),
             ),
           ),
@@ -721,8 +726,8 @@ class _BasketInputScreenState extends State<BasketInputScreen>
               children: [
                 Text(
                   totalCost > 0
-                      ? '${_basket.length} items · £${totalCost.toStringAsFixed(2)} · ${totalCarbon.toStringAsFixed(1)} kg CO₂'
-                      : '${_basket.length} items selected',
+                      ? '${_basket.length} ${_basket.length == 1 ? "item" : "items"} · £${totalCost.toStringAsFixed(2)} · ${totalCarbon.toStringAsFixed(1)} kg CO₂'
+                      : '${_basket.length} ${_basket.length == 1 ? "item" : "items"} selected',
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,

@@ -746,6 +746,14 @@ class _SwapDetailScreenState extends State<SwapDetailScreen>
     );
   }
 
+  /// Sign applied once, to the rounded value, so a small change never shows
+  /// as "+0" or "-0".
+  String _fmtNutritionDiff(double diff) {
+    final rounded = diff.round();
+    if (rounded == 0) return '0';
+    return '${rounded > 0 ? "+" : "-"}${rounded.abs()}';
+  }
+
   Widget _nutritionRow(String label, double orig, double swap, String unit) {
     final diff = swap - orig;
     final isPositive = diff >= 0;
@@ -786,7 +794,7 @@ class _SwapDetailScreenState extends State<SwapDetailScreen>
         SizedBox(
           width: 50,
           child: Text(
-            '${isPositive ? "+" : ""}${diff.toStringAsFixed(0)}',
+            _fmtNutritionDiff(diff),
             textAlign: TextAlign.right,
             style: TextStyle(
               fontSize: 12,
