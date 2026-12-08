@@ -353,7 +353,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
               ),
               const SizedBox(width: 12),
               _heroStat(
-                '£${_totalCost.toStringAsFixed(0)}',
+                '£${_totalCost.toStringAsFixed(2)}',
                 'total',
                 HugeIcons.strokeRoundedCoinsPound,
               ),
@@ -432,7 +432,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
         ),
         MetricCard(
           label: 'Total Cost',
-          value: '£${_totalCost.toStringAsFixed(0)}',
+          value: '£${_totalCost.toStringAsFixed(2)}',
           unit: '/week',
           hugeIcon: HugeIcons.strokeRoundedCoinsPound,
           color: AppColors.costColor,
