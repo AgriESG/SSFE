@@ -286,6 +286,10 @@ def get_data():
             .fillna(_prices["tesco_price_per_kg"])
         )
         # Foods with no retailer price stay NaN (reported as null), never 0.0.
+        # The dataset also records some missing prices as 0, so a non-positive
+        # best price is treated as missing too. Applied after the retailer
+        # fallback, so which retailer's price is chosen does not change.
+        _prices.loc[_prices["best_price_per_kg"] <= 0, "best_price_per_kg"] = np.nan
 
         # Score normalisation bounds
         # Note: column is 'Carbon' in updated dataset (was 'Carbon_footprint')
