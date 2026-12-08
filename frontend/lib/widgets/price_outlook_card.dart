@@ -204,7 +204,11 @@ class PriceOutlookTeaser extends StatelessWidget {
         : first.category[0].toUpperCase() + first.category.substring(1);
     final lo = first.leadHorizonWeeks.isNotEmpty ? first.leadHorizonWeeks.first : 0;
     final hi = first.leadHorizonWeeks.length > 1 ? first.leadHorizonWeeks.last : lo;
-    final direction = flat ? 'holding steady' : (rising ? 'firming up' : 'easing');
+    // The validated signal ends at farm-gate. Feed cost to retail was tested
+    // and not supported, so the line never mentions shop prices.
+    final farmGateOutlook = flat
+        ? 'likely to hold steady'
+        : (rising ? 'likely to firm' : 'likely to ease');
 
     return GestureDetector(
       onTap: onTap,
@@ -272,7 +276,7 @@ class PriceOutlookTeaser extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '$category feed costs $direction — historically led farm-gate prices by $lo-$hi wks',
+                    '$category farm-gate prices $farmGateOutlook over $lo-$hi weeks (feed cost signal)',
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
