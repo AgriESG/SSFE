@@ -670,12 +670,13 @@ class _SavingsImpactScreenState extends State<SavingsImpactScreen>
     );
   }
 
-  /// Builds a weekly projection line whose direction word follows the sign of
-  /// the delta, and which says nothing when the delta is inside the noise band.
+  /// Builds a projection line whose direction word follows the sign of the
+  /// delta, and which says nothing when the delta is inside the noise band.
+  /// Score points describe this basket, not a weekly rate, so no "per week".
   String _weeklyLine(double delta, {required String better, required String worse}) {
-    if (delta.abs() < _noiseBand) return 'Broadly unchanged per week';
+    if (delta.abs() < _noiseBand) return 'Broadly unchanged';
     final magnitude = delta.abs().toStringAsFixed(0);
-    return '$magnitude pts ${delta > 0 ? better : worse} per week';
+    return '$magnitude pts ${delta > 0 ? better : worse}';
   }
 
   Widget _projectionRow(
