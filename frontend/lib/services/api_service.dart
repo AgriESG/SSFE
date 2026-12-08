@@ -215,12 +215,14 @@ class ApiCropProvenance {
   final bool anyTight;
   final int basketItemsTraced;
   final int basketItemsTotal;
+  final List<String> supplyCategories;
 
   ApiCropProvenance({
     this.grains = const [],
     this.anyTight = false,
     this.basketItemsTraced = 0,
     this.basketItemsTotal = 0,
+    this.supplyCategories = const [],
   });
 
   bool get hasAnything => grains.isNotEmpty;
@@ -234,6 +236,9 @@ class ApiCropProvenance {
         anyTight: j['any_tight'] ?? false,
         basketItemsTraced: (j['basket_items_traced'] ?? 0) as int,
         basketItemsTotal: (j['basket_items_total'] ?? 0) as int,
+        supplyCategories: (j['supply_categories'] as List? ?? [])
+            .map((e) => e.toString())
+            .toList(),
       );
 }
 

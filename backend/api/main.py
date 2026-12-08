@@ -995,6 +995,10 @@ def optimise_basket(request: BasketRequest):
             ),
             "basket_items_traced": sum(len(v) for v in foods_by_category.values()),
             "basket_items_total": len(resolved_ids),
+            # Curated supply categories present in the basket, so the app can
+            # show a category-specific signal (e.g. pork feed cost) only when
+            # the basket actually contains that category.
+            "supply_categories": sorted(foods_by_category),
         },
         "engine_version": "0.3.6",
     }

@@ -389,7 +389,14 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
                 result.supplyPressure!,
                 result.cropProvenance,
               ),
-            if (_feedOutlook != null && _feedOutlook!.pressures.isNotEmpty) ...[
+            // The feed signal is validated for pork only, so it is shown
+            // only when the basket contains a category it covers.
+            if (_feedOutlook != null &&
+                _feedOutlook!.pressures.keys.any(
+                  (c) =>
+                      result.cropProvenance?.supplyCategories.contains(c) ??
+                      false,
+                )) ...[
               const SizedBox(height: 12),
               PriceOutlookCard(outlook: _feedOutlook!, isDetailed: _isDetailed),
             ],
