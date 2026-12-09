@@ -4,28 +4,31 @@ All notable changes to AgriESG. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow the
 API version reported at `/`.
 
-## [Unreleased] (planned as 0.3.7)
+## [Unreleased]
 
-Changes from the external technical review. Items marked *(open)* are in pull
-requests awaiting merge; this list is finalised when v0.3.7 is tagged.
+## [0.3.7] - 2026-12-09
+
+Changes from the external technical review.
 
 ### Added
-- CI on every pull request: ruff lint and pytest (#1, #25); frozen backtest
-  reproduction check (#17, #42 *(open)*).
+- CI on every pull request: ruff lint and pytest (#1, #25), and a check that
+  the frozen backtest still reproduces r=0.381, p=0.012, n=43 (#17, #42).
 - `docs/decisions/` with an ADR template (#2, #26).
 - Response models for every endpoint, so Swagger shows complete schemas
-  (#5, #30 *(open)*); 400, 404 and 422 responses documented (#6, #31 *(open)*).
+  (#5, #30); 400, 404 and 422 responses documented (#6, #31).
 - `/ready` readiness check with data freshness, separate from `/health`
-  (#12, #37 *(open)*).
-- Structured request logs with request id and latency (#11, #36 *(open)*).
+  (#12, #37).
+- Structured request logs with request id and latency (#11, #36).
 - Uptime monitoring guide and `scripts/latency_report.py` for p95 latency
-  (#13, #38 *(open)*).
+  (#13, #38).
 - Test suite: data loading from every workbook and scoring snapshots
-  (#16, #40 *(open)*).
-- Pinned analysis environment, `requirements-analysis.txt` (#17, #42 *(open)*).
-- Permanent log of each live pork feed signal (#18, #43 *(open)*).
+  (#16, #40).
+- Pinned analysis environment, `requirements-analysis.txt` (#17, #42).
+- Permanent log of each live pork feed signal, backfilled to July 2026
+  (#18, #43).
 - `scripts/feedback_summary.py` and an anonymous suggested-swaps counter
-  (#19, #44 *(open)*).
+  (#19, #44).
+- CONTRIBUTING.md and this changelog (#20, #45).
 
 ### Changed
 - Food names are resolved conservatively: exact IDs and high-confidence names
@@ -33,21 +36,32 @@ requests awaiting merge; this list is finalised when v0.3.7 is tagged.
   of scoring a different food ("whole milk" no longer matches yoghurt)
   (#3, #27).
 - Missing retailer prices are `null` with `price_available: false`, never
-  treated as free; nine foods with a 0 at Aldi now fall back to their ASDA
+  treated as free. Nine foods with a 0 at Aldi now fall back to their ASDA
   price, which changes those nine cost scores (approved) (#4, #29).
+- The app's `highProtein` nutrition goal now reaches the optimiser; `lowCarb`
+  and `highFibre` deliberately rank as balanced (#41, #47).
 - CORS: wildcard replaced by an allowlist from `CORS_ALLOWED_ORIGINS`, empty by
-  default (#8, #34 *(open)*).
-- `scripts/refresh_feed.sh` opens a PR instead of pushing to `main`
-  (#15, #39 *(open)*).
+  default (#8, #34).
+- `scripts/refresh_feed.sh` opens a PR instead of pushing to `main`, and logs
+  the signal (#15, #39).
+- `.gitignore` repaired and extended; build output, caches and editor files
+  are no longer tracked (#21, #48).
 
 ### Fixed
-- Telemetry counts 5xx responses and crashes, and logs its own failures
-  (#10, #35 *(open)*).
+- Telemetry counts 5xx responses and crashes, logs its own failures, and is
+  safe to call from sync endpoints (#10, #35, #44).
+- `filter_by_realism(threshold=...)` now honours its argument; unused imports
+  and variables removed, so all backend files are linted (#24, #46).
 
 ### Security
 - Request size limits: basket items, string lengths, feedback payload, body
-  size (#7, #32 *(open)*); telemetry IDs restricted to the food ID format
-  (#9, #33 *(open)*).
+  size (#7, #32); telemetry IDs restricted to the food ID format (#9, #33).
+- Audit of all commits found no secrets, keys, tokens or personal data (#21).
+
+### Deferred
+- Automated AHDB feed price refresh: AHDB's terms require written permission
+  for automated access and republication; postponed until before full launch
+  (#14).
 
 ## [0.3.6] - 2026-11-10
 
