@@ -556,6 +556,19 @@ class FoodSearchRequest(BaseModel):
 # Endpoints
 # ---------------------------------------------------------------------------
 
+# Documented error responses (issue #6). 422 is added by FastAPI for every
+# endpoint that takes input; 400 and 404 are listed where the code raises them.
+_FOOD_404 = {404: {"model": schemas.ErrorResponse, "description": "No food has this ID."}}
+_BASKET_ERRORS = {
+    400: {"model": schemas.ErrorResponse, "description": "The basket is empty."},
+    404: {
+        "model": schemas.BasketNotFoundResponse,
+        "description": "Nothing in the basket matched a food. `unmatched` lists each input "
+                       "with the reason (ambiguous or unknown) and did-you-mean suggestions.",
+    },
+}
+
+
 @app.get("/", response_model=schemas.RootResponse)
 def root():
     return {"message": "AgriESG Food Optimisation API", "version": "0.3.6"}
@@ -574,7 +587,7 @@ def list_foods():
     return {"foods": out.to_dict(orient="records"), "total": len(out)}
 
 
-@app.get("/foods/{food_id}", response_model=schemas.FoodDetailResponse)
+@app.get("/foods/{food_id}", response_model=schemas.FoodDetailResponse, responses=_FOOD_404)
 def get_food(food_id: str):
     row, price = get_food_by_id(food_id.upper())
     if row is None:
@@ -600,7 +613,7 @@ def get_food(food_id: str):
     }
 
 
-@app.post("/calculate-impact", response_model=schemas.CalculateImpactResponse)
+@app.post("/calculate-impact", response_model=schemas.CalculateImpactResponse, responses=_BASKET_ERRORS)
 def calculate_impact(request: BasketRequest):
     if not request.basket:
         raise HTTPException(status_code=400, detail="Basket cannot be empty")
@@ -643,7 +656,7 @@ def calculate_impact(request: BasketRequest):
     }
 
 
-@app.post("/optimise-basket", response_model=schemas.OptimiseBasketResponse)
+@app.post("/optimise-basket", response_model=schemas.OptimiseBasketResponse, responses=_BASKET_ERRORS)
 def optimise_basket(request: BasketRequest):
     """
     Core endpoint — three-stage optimisation pipeline.

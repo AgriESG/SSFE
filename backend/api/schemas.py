@@ -48,6 +48,17 @@ class Scores(_Model):
     cost: float
 
 
+# -- Errors -----------------------------------------------------------------
+
+class ErrorResponse(_Model):
+    detail: str
+
+
+class BasketNotFoundResponse(_Model):
+    detail: str
+    unmatched: list[UnmatchedItem]
+
+
 # -- / and /health ----------------------------------------------------------
 
 class RootResponse(_Model):
