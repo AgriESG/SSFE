@@ -564,6 +564,7 @@ MAX_ITEM_LENGTH = 100
 MAX_QUERY_LENGTH = 100
 MAX_PREFERENCES_BYTES = 4096
 MAX_BODY_BYTES = 64 * 1024
+FOOD_ID_PATTERN = r"^[A-Za-z]{1,3}[0-9]{1,4}$"
 
 BasketEntry = Annotated[str, StringConstraints(max_length=MAX_ITEM_LENGTH)]
 
@@ -1231,8 +1232,18 @@ class SwapFeedbackRequest(BaseModel):
     # Only these three fields are accepted, which bounds the payload size.
     model_config = ConfigDict(extra="forbid")
 
-    original_id: str = Field(..., max_length=16, description="food_id of the original item, e.g. 'P01'")
-    substitute_id: str = Field(..., max_length=16, description="food_id of the suggested substitute, e.g. 'P02'")
+    # The IDs become part of Redis counter keys, so they are restricted to the
+    # food ID format (1-3 letters then 1-4 digits; real IDs look like 'P01').
+    # This keeps arbitrary text, separators and unbounded key growth out of
+    # the telemetry store (issue #9).
+    original_id: str = Field(
+        ..., max_length=8, pattern=FOOD_ID_PATTERN,
+        description="food_id of the original item, e.g. 'P01'",
+    )
+    substitute_id: str = Field(
+        ..., max_length=8, pattern=FOOD_ID_PATTERN,
+        description="food_id of the suggested substitute, e.g. 'P02'",
+    )
     accepted: bool = Field(..., description="true if the user accepted the swap, false if dismissed")
 
 
