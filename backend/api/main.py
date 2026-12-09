@@ -134,8 +134,9 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-from typing import Optional
+import json
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from typing import Annotated, Optional
 
 from services.data_loader import load_food_data
 from services.food_resolver import FoodResolver
@@ -171,6 +172,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(RequestCounterMiddleware)
+
+
+@app.middleware("http")
+async def limit_body_size(request, call_next):
+    """Reject oversized bodies before they are read or parsed (issue #7)."""
+    length = request.headers.get("content-length")
+    if length is not None and length.isdigit() and int(length) > MAX_BODY_BYTES:
+        return JSONResponse(
+            status_code=422,
+            content={"detail": f"Request body too large: the limit is {MAX_BODY_BYTES} bytes."},
+        )
+    return await call_next(request)
 app.include_router(metrics_router)
 
 # ---------------------------------------------------------------------------
@@ -543,13 +556,38 @@ def get_food_by_id(food_id: str):
 # Request models
 # ---------------------------------------------------------------------------
 
+# Input limits (issue #7). Generous for real use: the whole catalogue is 113
+# foods, the longest name is under 60 characters, and the app's preferences
+# are a few hundred bytes. Anything larger is rejected with 422.
+MAX_BASKET_ITEMS = 150
+MAX_ITEM_LENGTH = 100
+MAX_QUERY_LENGTH = 100
+MAX_PREFERENCES_BYTES = 4096
+MAX_BODY_BYTES = 64 * 1024
+
+BasketEntry = Annotated[str, StringConstraints(max_length=MAX_ITEM_LENGTH)]
+
+
 class BasketRequest(BaseModel):
-    basket: list[str] = Field(..., description="List of food_ids e.g. ['P01', 'D04']")
-    user_preferences: Optional[dict] = None
+    basket: list[BasketEntry] = Field(
+        ..., max_length=MAX_BASKET_ITEMS,
+        description=f"Food IDs or names, e.g. ['P01', 'D04']. At most {MAX_BASKET_ITEMS} "
+                    f"items of up to {MAX_ITEM_LENGTH} characters each.",
+    )
+    user_preferences: Optional[dict] = Field(
+        None, description=f"Onboarding preferences; at most {MAX_PREFERENCES_BYTES} bytes as JSON.",
+    )
+
+    @field_validator("user_preferences")
+    @classmethod
+    def _bounded_preferences(cls, v):
+        if v is not None and len(json.dumps(v)) > MAX_PREFERENCES_BYTES:
+            raise ValueError(f"user_preferences must be at most {MAX_PREFERENCES_BYTES} bytes as JSON")
+        return v
 
 
 class FoodSearchRequest(BaseModel):
-    query: str
+    query: str = Field(..., max_length=MAX_QUERY_LENGTH)
 
 
 # ---------------------------------------------------------------------------
@@ -1190,8 +1228,11 @@ import datetime as _dt
 
 
 class SwapFeedbackRequest(BaseModel):
-    original_id: str = Field(..., description="food_id of the original item, e.g. 'P01'")
-    substitute_id: str = Field(..., description="food_id of the suggested substitute, e.g. 'P02'")
+    # Only these three fields are accepted, which bounds the payload size.
+    model_config = ConfigDict(extra="forbid")
+
+    original_id: str = Field(..., max_length=16, description="food_id of the original item, e.g. 'P01'")
+    substitute_id: str = Field(..., max_length=16, description="food_id of the suggested substitute, e.g. 'P02'")
     accepted: bool = Field(..., description="true if the user accepted the swap, false if dismissed")
 
 
