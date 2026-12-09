@@ -1,7 +1,7 @@
 # Analysis environment for the frozen backtest in backend/data/validation
 # (feed_lead_lag.py). Exact versions from `pip freeze`; separate from the API's
-# requirements.txt, which Render installs. Verified with Python 3.11 (CI) and
-# 3.14 (local).
+# requirements.txt, which Render installs. Requires Python >= 3.12 (SciPy
+# 1.18); verified with 3.12 (CI) and 3.14 (local).
 #
 #   python3 -m venv .venv-analysis
 #   .venv-analysis/bin/pip install -r backend/requirements-analysis.txt

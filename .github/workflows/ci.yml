@@ -47,7 +47,9 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          # SciPy 1.18 requires Python >= 3.12. This environment is separate
+          # from the API's (Render, 3.11).
+          python-version: "3.12"
           cache: pip
           cache-dependency-path: backend/requirements-analysis.txt
 
