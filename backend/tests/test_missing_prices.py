@@ -44,8 +44,9 @@ def test_calculate_impact_lists_items_without_price():
     assert body["items_without_price"] == [UNPRICED]
 
 
-def test_every_cost_score_is_unchanged():
-    """Decision 1(a): the 0.0 price floor keeps every cost score identical."""
+def test_every_cost_score_matches_the_reference():
+    """Decision 1(a): the 0.0 price floor keeps cost scores identical, except
+    the nine foods whose real ASDA price was hidden by a 0 at Aldi (decision a)."""
     expected = json.loads(FIXTURE.read_text())["cost_scores"]
     foods, _, _ = get_data()
     assert len(expected) == len(foods)
@@ -80,3 +81,14 @@ def test_cost_delta_gbp_only_when_both_prices_known():
     for s in body["substitutions"]:
         if s["cost_delta_gbp_per_kg"] is not None:
             assert _price_known(s["original_id"]) and _price_known(s["substitute_id"])
+
+
+ASDA_FALLBACK = {"D08": 3.67, "D14": 1.05, "P28": 9.4, "P29": 9.5, "P13": 4.42,
+                 "P14": 4.73, "C08": 1.78, "C09": 2.2, "C12": 1.3}
+
+
+def test_zero_at_aldi_falls_back_to_asda():
+    for food_id, asda in ASDA_FALLBACK.items():
+        body = client.get(f"/foods/{food_id}").json()
+        assert body["price_available"] is True, food_id
+        assert body["price_per_kg_gbp"] == asda, food_id

@@ -280,6 +280,11 @@ def get_data():
         _resolver = FoodResolver(list(zip(_foods["food_id"], _foods["Food_name"])))
 
         # Best price per kg: Aldi -> ASDA -> Tesco
+        # A 0 in a retailer column means "no price at that retailer", not
+        # "free", so it must not stop the fallback to the next retailer.
+        # Nine foods have 0 at Aldi but real ASDA and Tesco prices.
+        for col in ("aldi_price_per_kg", "asda_price_per_kg", "tesco_price_per_kg"):
+            _prices.loc[_prices[col] <= 0, col] = np.nan
         _prices["best_price_per_kg"] = (
             _prices["aldi_price_per_kg"]
             .fillna(_prices["asda_price_per_kg"])
