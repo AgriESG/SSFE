@@ -1,9 +1,33 @@
-build/
-.dart_tool
+# Secrets and local environment
 .env
-.DS_Store
-.kotlin
-.gradlefrontend/build/
-frontend/.dart_tool/
-frontend/.flutter-plugins-dependencies
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Flutter / Dart build output
+build/
+.dart_tool/
 frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+
+# Android / Gradle
+.gradle/
+.kotlin/
+local.properties
+
+# Editors and tools
+.idea/
+*.iml
+.vscode/
+.claude/
+
+# macOS
+.DS_Store
