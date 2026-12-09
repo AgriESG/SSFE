@@ -70,7 +70,7 @@ def main() -> int:
     new_file = not LOG.exists()
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
         if new_file:
             w.writeheader()
         w.writerow(row)
