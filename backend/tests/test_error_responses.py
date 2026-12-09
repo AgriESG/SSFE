@@ -13,6 +13,7 @@ client = TestClient(app)
 EXPECTED = {
     ("get", "/"): set(),
     ("get", "/health"): set(),
+    ("get", "/ready"): {"503"},
     ("get", "/foods"): set(),
     ("get", "/foods/{food_id}"): {"404", "422"},
     ("post", "/calculate-impact"): {"400", "404", "422"},
