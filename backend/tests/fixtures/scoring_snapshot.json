@@ -1,0 +1,2112 @@
+{
+ "food_scores": {
+  "C01": {
+   "cost": 4.68,
+   "env": 14.17,
+   "nutrition": 15.2
+  },
+  "C02": {
+   "cost": 5.52,
+   "env": 14.17,
+   "nutrition": 20.31
+  },
+  "C03": {
+   "cost": 4.94,
+   "env": 4.19,
+   "nutrition": 23.42
+  },
+  "C04": {
+   "cost": 5.84,
+   "env": 4.19,
+   "nutrition": 33.18
+  },
+  "C05": {
+   "cost": 4.68,
+   "env": 3.96,
+   "nutrition": 44.76
+  },
+  "C06": {
+   "cost": 3.16,
+   "env": 0.31,
+   "nutrition": 9.13
+  },
+  "C07": {
+   "cost": 6.26,
+   "env": 0.11,
+   "nutrition": 7.33
+  },
+  "C08": {
+   "cost": 9.36,
+   "env": 4.19,
+   "nutrition": 54.84
+  },
+  "C09": {
+   "cost": 11.57,
+   "env": 4.19,
+   "nutrition": 46.72
+  },
+  "C10": {
+   "cost": 6.94,
+   "env": 1.89,
+   "nutrition": 9.88
+  },
+  "C11": {
+   "cost": 3.84,
+   "env": 4.19,
+   "nutrition": 49.89
+  },
+  "C12": {
+   "cost": 6.84,
+   "env": 14.17,
+   "nutrition": 14.33
+  },
+  "C13": {
+   "cost": 6.26,
+   "env": 4.19,
+   "nutrition": 33.39
+  },
+  "C14": {
+   "cost": 6.26,
+   "env": 4.19,
+   "nutrition": 44.62
+  },
+  "C15": {
+   "cost": 13.68,
+   "env": 4.19,
+   "nutrition": 35.83
+  },
+  "D01": {
+   "cost": 3.1,
+   "env": 5.15,
+   "nutrition": 6.3
+  },
+  "D02": {
+   "cost": 3.1,
+   "env": 5.15,
+   "nutrition": 6.75
+  },
+  "D03": {
+   "cost": 3.1,
+   "env": 5.15,
+   "nutrition": 6.97
+  },
+  "D04": {
+   "cost": 10.42,
+   "env": 5.15,
+   "nutrition": 18.73
+  },
+  "D05": {
+   "cost": 9.99,
+   "env": 5.15,
+   "nutrition": 21.61
+  },
+  "D06": {
+   "cost": 8.31,
+   "env": 5.15,
+   "nutrition": 7.86
+  },
+  "D07": {
+   "cost": 9.05,
+   "env": 5.15,
+   "nutrition": 6.52
+  },
+  "D08": {
+   "cost": 19.31,
+   "env": 5.15,
+   "nutrition": 21.61
+  },
+  "D09": {
+   "cost": 30.14,
+   "env": 46.59,
+   "nutrition": 51.12
+  },
+  "D10": {
+   "cost": 32.77,
+   "env": 46.59,
+   "nutrition": 60.0
+  },
+  "D11": {
+   "cost": 24.83,
+   "env": 46.59,
+   "nutrition": 48.68
+  },
+  "D12": {
+   "cost": 13.83,
+   "env": 5.15,
+   "nutrition": 23.83
+  },
+  "D13": {
+   "cost": 23.41,
+   "env": 46.59,
+   "nutrition": 12.74
+  },
+  "D14": {
+   "cost": 5.52,
+   "env": 0.35,
+   "nutrition": 10.87
+  },
+  "F01": {
+   "cost": 50.0,
+   "env": 0.93,
+   "nutrition": 3.84
+  },
+  "F02": {
+   "cost": 50.0,
+   "env": 0.87,
+   "nutrition": 6.0
+  },
+  "F03": {
+   "cost": 50.0,
+   "env": 0.4,
+   "nutrition": 4.98
+  },
+  "F04": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 5.18
+  },
+  "F05": {
+   "cost": 39.35,
+   "env": 2.87,
+   "nutrition": 0.75
+  },
+  "F06": {
+   "cost": 55.76,
+   "env": 2.87,
+   "nutrition": 0.98
+  },
+  "F07": {
+   "cost": 19.88,
+   "env": 2.87,
+   "nutrition": 2.86
+  },
+  "F08": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 1.88
+  },
+  "F09": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 3.8
+  },
+  "F10": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 6.58
+  },
+  "F11": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 1.42
+  },
+  "F12": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 2.73
+  },
+  "F13": {
+   "cost": 50.0,
+   "env": 0.4,
+   "nutrition": 6.34
+  },
+  "F14": {
+   "cost": 50.0,
+   "env": 0.4,
+   "nutrition": 5.46
+  },
+  "F15": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 3.84
+  },
+  "F16": {
+   "cost": 13.05,
+   "env": 1.11,
+   "nutrition": 3.22
+  },
+  "F17": {
+   "cost": 29.93,
+   "env": 1.11,
+   "nutrition": 5.14
+  },
+  "F18": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 5.73
+  },
+  "F19": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 9.53
+  },
+  "F20": {
+   "cost": 50.0,
+   "env": 0.4,
+   "nutrition": 3.69
+  },
+  "F21": {
+   "cost": 50.0,
+   "env": 1.11,
+   "nutrition": 15.06
+  },
+  "F22": {
+   "cost": 69.81,
+   "env": 2.87,
+   "nutrition": 1.64
+  },
+  "F23": {
+   "cost": 52.24,
+   "env": 2.87,
+   "nutrition": 11.01
+  },
+  "P01": {
+   "cost": 36.35,
+   "env": 8.89,
+   "nutrition": 48.24
+  },
+  "P02": {
+   "cost": 26.2,
+   "env": 8.89,
+   "nutrition": 39.36
+  },
+  "P03": {
+   "cost": 30.41,
+   "env": 75.35,
+   "nutrition": 38.25
+  },
+  "P04": {
+   "cost": 34.61,
+   "env": 75.35,
+   "nutrition": 39.81
+  },
+  "P05": {
+   "cost": 27.25,
+   "env": 16.5,
+   "nutrition": 50.01
+  },
+  "P06": {
+   "cost": 25.14,
+   "env": 16.5,
+   "nutrition": 38.92
+  },
+  "P07": {
+   "cost": 52.5,
+   "env": 49.44,
+   "nutrition": 38.25
+  },
+  "P08": {
+   "cost": 39.35,
+   "env": 8.89,
+   "nutrition": 52.01
+  },
+  "P09": {
+   "cost": 50.0,
+   "env": 5.51,
+   "nutrition": 27.38
+  },
+  "P10": {
+   "cost": 65.54,
+   "env": 26.85,
+   "nutrition": 44.47
+  },
+  "P11": {
+   "cost": 18.04,
+   "env": 26.85,
+   "nutrition": 41.58
+  },
+  "P12": {
+   "cost": 52.34,
+   "env": 32.29,
+   "nutrition": 34.04
+  },
+  "P13": {
+   "cost": 23.25,
+   "env": 2.29,
+   "nutrition": 41.49
+  },
+  "P14": {
+   "cost": 24.88,
+   "env": 2.29,
+   "nutrition": 15.81
+  },
+  "P15": {
+   "cost": 7.26,
+   "env": 3.8,
+   "nutrition": 71.13
+  },
+  "P16": {
+   "cost": 5.94,
+   "env": 3.8,
+   "nutrition": 64.43
+  },
+  "P17": {
+   "cost": 5.94,
+   "env": 0.73,
+   "nutrition": 92.68
+  },
+  "P18": {
+   "cost": 4.47,
+   "env": 1.67,
+   "nutrition": 16.09
+  },
+  "P19": {
+   "cost": 19.94,
+   "env": 11.77,
+   "nutrition": 56.68
+  },
+  "P20": {
+   "cost": 39.19,
+   "env": 22.81,
+   "nutrition": 52.93
+  },
+  "P22": {
+   "cost": 44.45,
+   "env": 22.81,
+   "nutrition": 64.19
+  },
+  "P23": {
+   "cost": 47.08,
+   "env": 22.81,
+   "nutrition": 43.87
+  },
+  "P24": {
+   "cost": 49.71,
+   "env": 22.81,
+   "nutrition": 44.59
+  },
+  "P25": {
+   "cost": 41.82,
+   "env": 22.81,
+   "nutrition": 43.93
+  },
+  "P26": {
+   "cost": 56.18,
+   "env": 26.85,
+   "nutrition": 39.36
+  },
+  "P27": {
+   "cost": 52.39,
+   "env": 26.85,
+   "nutrition": 35.59
+  },
+  "P28": {
+   "cost": 49.45,
+   "env": 26.85,
+   "nutrition": 41.58
+  },
+  "P29": {
+   "cost": 49.97,
+   "env": 26.85,
+   "nutrition": 41.58
+  },
+  "P32": {
+   "cost": 21.92,
+   "env": 16.5,
+   "nutrition": 50.46
+  },
+  "P33": {
+   "cost": 30.12,
+   "env": 16.5,
+   "nutrition": 26.85
+  },
+  "P34": {
+   "cost": 100.0,
+   "env": 49.44,
+   "nutrition": 53.79
+  },
+  "P35": {
+   "cost": 86.9,
+   "env": 49.44,
+   "nutrition": 56.23
+  },
+  "P36": {
+   "cost": 63.7,
+   "env": 75.35,
+   "nutrition": 47.35
+  },
+  "P37": {
+   "cost": 95.0,
+   "env": 75.35,
+   "nutrition": 57.56
+  },
+  "P38": {
+   "cost": 89.64,
+   "env": 75.35,
+   "nutrition": 50.01
+  },
+  "P39": {
+   "cost": 26.14,
+   "env": 16.5,
+   "nutrition": 42.91
+  },
+  "P40": {
+   "cost": 45.13,
+   "env": 16.5,
+   "nutrition": 20.06
+  },
+  "P41": {
+   "cost": 41.19,
+   "env": 16.5,
+   "nutrition": 48.91
+  },
+  "V01": {
+   "cost": 3.63,
+   "env": 0.1,
+   "nutrition": 5.9
+  },
+  "V02": {
+   "cost": 7.89,
+   "env": 0.1,
+   "nutrition": 7.48
+  },
+  "V03": {
+   "cost": 2.58,
+   "env": 0.06,
+   "nutrition": 4.58
+  },
+  "V04": {
+   "cost": 13.05,
+   "env": 2.79,
+   "nutrition": 3.3
+  },
+  "V05": {
+   "cost": 11.52,
+   "env": 0.55,
+   "nutrition": 8.97
+  },
+  "V06": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 6.1
+  },
+  "V07": {
+   "cost": 25.2,
+   "env": 0.55,
+   "nutrition": 9.29
+  },
+  "V08": {
+   "cost": 19.73,
+   "env": 0.55,
+   "nutrition": 12.3
+  },
+  "V09": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 6.26
+  },
+  "V10": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 4.52
+  },
+  "V11": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 1.67
+  },
+  "V12": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 3.71
+  },
+  "V13": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 3.56
+  },
+  "V14": {
+   "cost": 10.42,
+   "env": 0.55,
+   "nutrition": 7.88
+  },
+  "V15": {
+   "cost": 17.94,
+   "env": 0.55,
+   "nutrition": 8.59
+  },
+  "V16": {
+   "cost": 4.16,
+   "env": 0.55,
+   "nutrition": 20.57
+  },
+  "V17": {
+   "cost": 8.94,
+   "env": 0.55,
+   "nutrition": 13.0
+  },
+  "V18": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 3.51
+  },
+  "V19": {
+   "cost": 73.65,
+   "env": 0.55,
+   "nutrition": 7.66
+  },
+  "V20": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 4.84
+  },
+  "V21": {
+   "cost": 50.0,
+   "env": 0.55,
+   "nutrition": 2.44
+  },
+  "V23": {
+   "cost": 50.0,
+   "env": 0.1,
+   "nutrition": 5.63
+  },
+  "V24": {
+   "cost": 5.65,
+   "env": 2.79,
+   "nutrition": 6.01
+  }
+ },
+ "frozen_feed_pressure": {
+  "as_of": "2026-07-25",
+  "pct_change_13w": -2.2,
+  "pressure": 0.456,
+  "price_13w_ago": 364.0,
+  "price_now": 356.0
+ },
+ "optimise": {
+  "small_budget_high_protein": {
+   "after": {
+    "avg_cost_score": 17.84,
+    "avg_env_score": 5.49,
+    "avg_nutrition_score": 32.22,
+    "basket_score": 27.88
+   },
+   "before": {
+    "avg_cost_score": 16.69,
+    "avg_env_score": 6.3,
+    "avg_nutrition_score": 31.98,
+    "basket_score": 27.93
+   },
+   "substitutions": [
+    {
+     "carbon_delta_kg_per_kg": 2.88,
+     "cost_delta": -1.58,
+     "cost_delta_gbp_per_kg": -0.3,
+     "env_delta": 9.98,
+     "nutrition_delta": 18.19,
+     "original_id": "C01",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 9.8461,
+     "realism_score": 0.8183,
+     "substitute_id": "C13",
+     "supply_stability": 0.6912
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -2.11,
+     "cost_delta_gbp_per_kg": -0.4,
+     "env_delta": 0.0,
+     "nutrition_delta": 11.09,
+     "original_id": "P06",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 4.9355,
+     "realism_score": 0.9183,
+     "substitute_id": "P05",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -3.0,
+     "cost_delta_gbp_per_kg": -0.57,
+     "env_delta": 0.0,
+     "nutrition_delta": 3.77,
+     "original_id": "P01",
+     "pareto_front_size": 4,
+     "pareto_rank": 1,
+     "preference_score": 1.4176,
+     "realism_score": 0.9067,
+     "substitute_id": "P08",
+     "supply_stability": 0.6029
+    },
+    {
+     "carbon_delta_kg_per_kg": -0.62,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": -0.18,
+     "nutrition_delta": 1.34,
+     "original_id": "F01",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.7061,
+     "realism_score": 0.9183,
+     "substitute_id": "F04",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.67,
+     "original_id": "D01",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.4769,
+     "realism_score": 1.0,
+     "substitute_id": "D03",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.91,
+     "cost_delta": -1.16,
+     "cost_delta_gbp_per_kg": -0.22,
+     "env_delta": -0.23,
+     "nutrition_delta": -11.58,
+     "original_id": "C05",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -5.44,
+     "realism_score": 0.7775,
+     "substitute_id": "C04",
+     "supply_stability": 0.5111
+    },
+    {
+     "carbon_delta_kg_per_kg": -1.34,
+     "cost_delta": -1.32,
+     "cost_delta_gbp_per_kg": -0.25,
+     "env_delta": -3.07,
+     "nutrition_delta": -21.55,
+     "original_id": "P17",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": -10.5051,
+     "realism_score": 0.7383,
+     "substitute_id": "P15",
+     "supply_stability": 0.5
+    }
+   ]
+  },
+  "small_budget_low_sustain_high": {
+   "after": {
+    "avg_cost_score": 16.19,
+    "avg_env_score": 5.49,
+    "avg_nutrition_score": 30.64,
+    "basket_score": 27.86
+   },
+   "before": {
+    "avg_cost_score": 16.69,
+    "avg_env_score": 6.3,
+    "avg_nutrition_score": 31.98,
+    "basket_score": 27.93
+   },
+   "substitutions": [
+    {
+     "carbon_delta_kg_per_kg": 2.88,
+     "cost_delta": -1.58,
+     "cost_delta_gbp_per_kg": -0.3,
+     "env_delta": 9.98,
+     "nutrition_delta": 18.19,
+     "original_id": "C01",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 6.1749,
+     "realism_score": 0.8183,
+     "substitute_id": "C13",
+     "supply_stability": 0.6912
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 10.15,
+     "cost_delta_gbp_per_kg": 1.93,
+     "env_delta": 0.0,
+     "nutrition_delta": -8.88,
+     "original_id": "P01",
+     "pareto_front_size": 4,
+     "pareto_rank": 1,
+     "preference_score": 2.0646,
+     "realism_score": 0.9708,
+     "substitute_id": "P02",
+     "supply_stability": 0.6029
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -2.11,
+     "cost_delta_gbp_per_kg": -0.4,
+     "env_delta": 0.0,
+     "nutrition_delta": 11.09,
+     "original_id": "P06",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 1.2749,
+     "realism_score": 0.9183,
+     "substitute_id": "P05",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": -0.62,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": -0.18,
+     "nutrition_delta": 1.34,
+     "original_id": "F01",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.2356,
+     "realism_score": 0.9183,
+     "substitute_id": "F04",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.67,
+     "original_id": "D01",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.2112,
+     "realism_score": 1.0,
+     "substitute_id": "D03",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.91,
+     "cost_delta": -1.16,
+     "cost_delta_gbp_per_kg": -0.22,
+     "env_delta": -0.23,
+     "nutrition_delta": -11.58,
+     "original_id": "C05",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -2.4306,
+     "realism_score": 0.7775,
+     "substitute_id": "C04",
+     "supply_stability": 0.5111
+    },
+    {
+     "carbon_delta_kg_per_kg": -1.34,
+     "cost_delta": -1.32,
+     "cost_delta_gbp_per_kg": -0.25,
+     "env_delta": -3.07,
+     "nutrition_delta": -21.55,
+     "original_id": "P17",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": -5.2092,
+     "realism_score": 0.7383,
+     "substitute_id": "P15",
+     "supply_stability": 0.5
+    }
+   ]
+  },
+  "whole_catalogue_default": {
+   "after": {
+    "avg_cost_score": 29.41,
+    "avg_env_score": 10.05,
+    "avg_nutrition_score": 26.11,
+    "basket_score": 35.01
+   },
+   "before": {
+    "avg_cost_score": 32.39,
+    "avg_env_score": 12.11,
+    "avg_nutrition_score": 24.14,
+    "basket_score": 37.32
+   },
+   "substitutions": [
+    {
+     "carbon_delta_kg_per_kg": 89.61,
+     "cost_delta": 58.65,
+     "cost_delta_gbp_per_kg": 11.15,
+     "env_delta": 66.46,
+     "nutrition_delta": -9.32,
+     "original_id": "P37",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 34.7083,
+     "realism_score": 0.9283,
+     "substitute_id": "P01",
+     "supply_stability": 0.6029
+    },
+    {
+     "carbon_delta_kg_per_kg": 87.17,
+     "cost_delta": 63.5,
+     "cost_delta_gbp_per_kg": 12.07,
+     "env_delta": 58.85,
+     "nutrition_delta": -7.1,
+     "original_id": "P38",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 34.4211,
+     "realism_score": 0.9708,
+     "substitute_id": "P39",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 27.41,
+     "cost_delta": 72.75,
+     "cost_delta_gbp_per_kg": 13.83,
+     "env_delta": 32.94,
+     "nutrition_delta": -3.78,
+     "original_id": "P34",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 30.3026,
+     "realism_score": 0.9725,
+     "substitute_id": "P05",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 87.17,
+     "cost_delta": 37.56,
+     "cost_delta_gbp_per_kg": 7.14,
+     "env_delta": 58.85,
+     "nutrition_delta": -4.44,
+     "original_id": "P36",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 27.418,
+     "realism_score": 1.0,
+     "substitute_id": "P39",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 89.61,
+     "cost_delta": -5.94,
+     "cost_delta_gbp_per_kg": -1.13,
+     "env_delta": 66.46,
+     "nutrition_delta": 9.99,
+     "original_id": "P03",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 20.256,
+     "realism_score": 0.8892,
+     "substitute_id": "P01",
+     "supply_stability": 0.6029
+    },
+    {
+     "carbon_delta_kg_per_kg": 87.17,
+     "cost_delta": 9.47,
+     "cost_delta_gbp_per_kg": 1.8,
+     "env_delta": 58.85,
+     "nutrition_delta": -0.89,
+     "original_id": "P04",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 19.9921,
+     "realism_score": 0.9183,
+     "substitute_id": "P06",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.67,
+     "cost_delta": -1.47,
+     "cost_delta_gbp_per_kg": -0.28,
+     "env_delta": 0.94,
+     "nutrition_delta": 76.59,
+     "original_id": "P18",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 17.954,
+     "realism_score": 0.72,
+     "substitute_id": "P17",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 23.21,
+     "cost_delta_gbp_per_kg": 4.41,
+     "env_delta": 0.0,
+     "nutrition_delta": 30.4,
+     "original_id": "P40",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 14.0878,
+     "realism_score": 0.8183,
+     "substitute_id": "P32",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 47.5,
+     "cost_delta_gbp_per_kg": 9.03,
+     "env_delta": 0.0,
+     "nutrition_delta": -2.89,
+     "original_id": "P10",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 13.378,
+     "realism_score": 0.8875,
+     "substitute_id": "P11",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 1.51,
+     "cost_delta": 26.75,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 3.22,
+     "nutrition_delta": 14.11,
+     "original_id": "P09",
+     "pareto_front_size": 4,
+     "pareto_rank": 1,
+     "preference_score": 12.2225,
+     "realism_score": 0.7892,
+     "substitute_id": "P13",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 38.48,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 2.87,
+     "original_id": "V06",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 12.0805,
+     "realism_score": 0.9708,
+     "substitute_id": "V05",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 36.95,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -0.62,
+     "original_id": "F15",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 10.8094,
+     "realism_score": 0.9708,
+     "substitute_id": "F16",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -1.56,
+     "cost_delta": 36.95,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": -2.24,
+     "nutrition_delta": -0.26,
+     "original_id": "V13",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 10.2353,
+     "realism_score": 0.825,
+     "substitute_id": "V04",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 30.46,
+     "cost_delta_gbp_per_kg": 5.79,
+     "env_delta": 0.0,
+     "nutrition_delta": -0.89,
+     "original_id": "F22",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 8.8371,
+     "realism_score": 0.9067,
+     "substitute_id": "F05",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 24.8,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 4.77,
+     "original_id": "V10",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 8.5043,
+     "realism_score": 0.9183,
+     "substitute_id": "V07",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 8.2,
+     "cost_delta_gbp_per_kg": 1.56,
+     "env_delta": 0.0,
+     "nutrition_delta": 23.61,
+     "original_id": "P33",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 8.0756,
+     "realism_score": 0.8183,
+     "substitute_id": "P32",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 1.34,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 3.07,
+     "nutrition_delta": 28.25,
+     "original_id": "P16",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 7.6384,
+     "realism_score": 0.9067,
+     "substitute_id": "P17",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 13.78,
+     "cost_delta_gbp_per_kg": 2.62,
+     "env_delta": 0.0,
+     "nutrition_delta": 11.98,
+     "original_id": "V15",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 6.9598,
+     "realism_score": 0.725,
+     "substitute_id": "V16",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 2.88,
+     "cost_delta": -1.58,
+     "cost_delta_gbp_per_kg": -0.3,
+     "env_delta": 9.98,
+     "nutrition_delta": 18.19,
+     "original_id": "C01",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 6.8725,
+     "realism_score": 0.8183,
+     "substitute_id": "C13",
+     "supply_stability": 0.6912
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 1.63,
+     "cost_delta_gbp_per_kg": 0.31,
+     "env_delta": 0.0,
+     "nutrition_delta": 25.68,
+     "original_id": "P14",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 6.6101,
+     "realism_score": 0.8733,
+     "substitute_id": "P13",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 1.34,
+     "cost_delta": 1.32,
+     "cost_delta_gbp_per_kg": 0.25,
+     "env_delta": 3.07,
+     "nutrition_delta": 21.55,
+     "original_id": "P15",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 6.4501,
+     "realism_score": 0.8058,
+     "substitute_id": "P17",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 5.26,
+     "cost_delta_gbp_per_kg": 1.0,
+     "env_delta": 0.0,
+     "nutrition_delta": 19.6,
+     "original_id": "P24",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 6.2471,
+     "realism_score": 1.0,
+     "substitute_id": "P22",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 2.63,
+     "cost_delta_gbp_per_kg": 0.5,
+     "env_delta": 0.0,
+     "nutrition_delta": 20.32,
+     "original_id": "P23",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 5.643,
+     "realism_score": 0.9067,
+     "substitute_id": "P22",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -0.91,
+     "cost_delta": 0.26,
+     "cost_delta_gbp_per_kg": 0.05,
+     "env_delta": 0.23,
+     "nutrition_delta": 21.34,
+     "original_id": "C03",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 5.2874,
+     "realism_score": 0.7755,
+     "substitute_id": "C05",
+     "supply_stability": 0.6912
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 16.41,
+     "cost_delta_gbp_per_kg": 3.12,
+     "env_delta": 0.0,
+     "nutrition_delta": -0.23,
+     "original_id": "F06",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 4.8603,
+     "realism_score": 0.9708,
+     "substitute_id": "F05",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 13.94,
+     "cost_delta_gbp_per_kg": 2.65,
+     "env_delta": 0.0,
+     "nutrition_delta": 1.1,
+     "original_id": "P41",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 4.4672,
+     "realism_score": 0.9283,
+     "substitute_id": "P05",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": -0.91,
+     "cost_delta": 1.16,
+     "cost_delta_gbp_per_kg": 0.22,
+     "env_delta": 0.23,
+     "nutrition_delta": 11.58,
+     "original_id": "C04",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 3.2556,
+     "realism_score": 0.7346,
+     "substitute_id": "C05",
+     "supply_stability": 0.6912
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -1.68,
+     "cost_delta_gbp_per_kg": -0.32,
+     "env_delta": 0.0,
+     "nutrition_delta": 13.75,
+     "original_id": "D06",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 2.8695,
+     "realism_score": 0.5775,
+     "substitute_id": "D05",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 9.32,
+     "cost_delta_gbp_per_kg": 1.77,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.0,
+     "original_id": "D08",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 2.8692,
+     "realism_score": 1.0,
+     "substitute_id": "D05",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 0.0,
+     "nutrition_delta": 11.23,
+     "original_id": "C13",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 2.7644,
+     "realism_score": 0.8775,
+     "substitute_id": "C14",
+     "supply_stability": 0.6912
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 6.21,
+     "cost_delta_gbp_per_kg": 1.18,
+     "env_delta": 0.0,
+     "nutrition_delta": 2.22,
+     "original_id": "P26",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 2.437,
+     "realism_score": 0.9708,
+     "substitute_id": "P29",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 5.47,
+     "cost_delta_gbp_per_kg": 1.04,
+     "env_delta": 0.0,
+     "nutrition_delta": 3.01,
+     "original_id": "V07",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 2.4052,
+     "realism_score": 0.7658,
+     "substitute_id": "V08",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 2.42,
+     "cost_delta_gbp_per_kg": 0.46,
+     "env_delta": 0.0,
+     "nutrition_delta": 5.99,
+     "original_id": "P27",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 2.2094,
+     "realism_score": 0.9708,
+     "substitute_id": "P29",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -2.11,
+     "cost_delta_gbp_per_kg": -0.4,
+     "env_delta": 0.0,
+     "nutrition_delta": 11.09,
+     "original_id": "P06",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 2.0975,
+     "realism_score": 0.9183,
+     "substitute_id": "P05",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 2.58,
+     "cost_delta_gbp_per_kg": 0.49,
+     "env_delta": 0.0,
+     "nutrition_delta": 4.03,
+     "original_id": "V05",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 1.7953,
+     "realism_score": 0.8775,
+     "substitute_id": "V17",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -2.63,
+     "cost_delta_gbp_per_kg": -0.5,
+     "env_delta": 0.0,
+     "nutrition_delta": 8.88,
+     "original_id": "D09",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 1.4442,
+     "realism_score": 1.0,
+     "substitute_id": "D10",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 3.1,
+     "cost_delta_gbp_per_kg": 0.59,
+     "env_delta": -0.2,
+     "nutrition_delta": 1.8,
+     "original_id": "C07",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 1.3647,
+     "realism_score": 0.8775,
+     "substitute_id": "C06",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -5.26,
+     "cost_delta_gbp_per_kg": -1.0,
+     "env_delta": 0.0,
+     "nutrition_delta": 11.26,
+     "original_id": "P20",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 1.1908,
+     "realism_score": 0.5775,
+     "substitute_id": "P22",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 10.15,
+     "cost_delta_gbp_per_kg": 1.93,
+     "env_delta": 0.0,
+     "nutrition_delta": -8.88,
+     "original_id": "P01",
+     "pareto_front_size": 4,
+     "pareto_rank": 1,
+     "preference_score": 1.0021,
+     "realism_score": 0.9708,
+     "substitute_id": "P02",
+     "supply_stability": 0.6029
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 13.15,
+     "cost_delta_gbp_per_kg": 2.5,
+     "env_delta": 0.0,
+     "nutrition_delta": -12.65,
+     "original_id": "P08",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": 0.9973,
+     "realism_score": 0.8775,
+     "substitute_id": "P02",
+     "supply_stability": 0.6029
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.43,
+     "cost_delta_gbp_per_kg": 0.08,
+     "env_delta": 0.0,
+     "nutrition_delta": 2.88,
+     "original_id": "D04",
+     "pareto_front_size": 4,
+     "pareto_rank": 1,
+     "preference_score": 0.9323,
+     "realism_score": 1.0,
+     "substitute_id": "D05",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 2.16,
+     "cost_delta_gbp_per_kg": 0.41,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.87,
+     "original_id": "C12",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.9282,
+     "realism_score": 1.0,
+     "substitute_id": "C01",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.74,
+     "cost_delta_gbp_per_kg": 0.14,
+     "env_delta": 0.0,
+     "nutrition_delta": 1.34,
+     "original_id": "D07",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.6611,
+     "realism_score": 0.8775,
+     "substitute_id": "D06",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 2.4,
+     "original_id": "V21",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.653,
+     "realism_score": 1.0,
+     "substitute_id": "V20",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 1.92,
+     "original_id": "F08",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.54,
+     "realism_score": 0.9183,
+     "substitute_id": "F09",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -7.94,
+     "cost_delta_gbp_per_kg": -1.51,
+     "env_delta": 0.0,
+     "nutrition_delta": 11.32,
+     "original_id": "D11",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": 0.4567,
+     "realism_score": 0.6958,
+     "substitute_id": "D10",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 1.31,
+     "original_id": "F11",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.3965,
+     "realism_score": 1.0,
+     "substitute_id": "F12",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 1.29,
+     "original_id": "F20",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.3918,
+     "realism_score": 0.8775,
+     "substitute_id": "F03",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -0.62,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": -0.18,
+     "nutrition_delta": 1.34,
+     "original_id": "F01",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.3506,
+     "realism_score": 0.9183,
+     "substitute_id": "F04",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.88,
+     "original_id": "F14",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.2953,
+     "realism_score": 1.0,
+     "substitute_id": "F13",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.67,
+     "original_id": "D01",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.2859,
+     "realism_score": 1.0,
+     "substitute_id": "D03",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.22,
+     "original_id": "D02",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.18,
+     "realism_score": 1.0,
+     "substitute_id": "D03",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 0.0,
+     "nutrition_delta": -0.22,
+     "original_id": "D03",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.0764,
+     "realism_score": 1.0,
+     "substitute_id": "D02",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": -2.44,
+     "cost_delta": -1.05,
+     "cost_delta_gbp_per_kg": -0.2,
+     "env_delta": -7.61,
+     "nutrition_delta": 10.65,
+     "original_id": "P02",
+     "pareto_front_size": 4,
+     "pareto_rank": 1,
+     "preference_score": 0.0676,
+     "realism_score": 1.0,
+     "substitute_id": "P05",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -0.16,
+     "original_id": "V09",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": 0.0506,
+     "realism_score": 0.9708,
+     "substitute_id": "V06",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 3.41,
+     "cost_delta_gbp_per_kg": 0.65,
+     "env_delta": 0.0,
+     "nutrition_delta": -5.1,
+     "original_id": "D12",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": -0.0689,
+     "realism_score": 0.7775,
+     "substitute_id": "D04",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -0.88,
+     "original_id": "F13",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.1188,
+     "realism_score": 1.0,
+     "substitute_id": "F14",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.62,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.18,
+     "nutrition_delta": -1.34,
+     "original_id": "F04",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.1741,
+     "realism_score": 0.9183,
+     "substitute_id": "F01",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 7.94,
+     "cost_delta_gbp_per_kg": 1.51,
+     "env_delta": 0.0,
+     "nutrition_delta": -11.32,
+     "original_id": "D10",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": -0.2002,
+     "realism_score": 0.6958,
+     "substitute_id": "D11",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -1.29,
+     "original_id": "F03",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.2153,
+     "realism_score": 0.8775,
+     "substitute_id": "F20",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -1.31,
+     "original_id": "F12",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.22,
+     "realism_score": 0.995,
+     "substitute_id": "F11",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -1.89,
+     "original_id": "F18",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.3565,
+     "realism_score": 1.0,
+     "substitute_id": "F15",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -1.92,
+     "original_id": "F09",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.3635,
+     "realism_score": 0.9133,
+     "substitute_id": "F08",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": -2.4,
+     "original_id": "V20",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.4765,
+     "realism_score": 1.0,
+     "substitute_id": "V21",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -0.19,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": -0.24,
+     "nutrition_delta": -2.2,
+     "original_id": "F02",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.5,
+     "realism_score": 0.9708,
+     "substitute_id": "F09",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -0.43,
+     "cost_delta_gbp_per_kg": -0.08,
+     "env_delta": 0.0,
+     "nutrition_delta": -2.88,
+     "original_id": "D05",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": -0.6759,
+     "realism_score": 1.0,
+     "substitute_id": "D04",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 2.44,
+     "cost_delta": -9.1,
+     "cost_delta_gbp_per_kg": -1.73,
+     "env_delta": 7.61,
+     "nutrition_delta": -1.77,
+     "original_id": "P05",
+     "pareto_front_size": 4,
+     "pareto_rank": 1,
+     "preference_score": -0.7483,
+     "realism_score": 0.9708,
+     "substitute_id": "P01",
+     "supply_stability": 0.6029
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.84,
+     "cost_delta_gbp_per_kg": 0.16,
+     "env_delta": 0.0,
+     "nutrition_delta": -5.11,
+     "original_id": "C02",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -0.8671,
+     "realism_score": 0.7958,
+     "substitute_id": "C01",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -59.76,
+     "cost_delta": 22.09,
+     "cost_delta_gbp_per_kg": 4.2,
+     "env_delta": -25.91,
+     "nutrition_delta": 0.0,
+     "original_id": "P07",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": -0.996,
+     "realism_score": 0.7958,
+     "substitute_id": "P03",
+     "supply_stability": 0.722
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -3.1,
+     "cost_delta_gbp_per_kg": -0.59,
+     "env_delta": 0.2,
+     "nutrition_delta": -1.8,
+     "original_id": "C06",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -1.1882,
+     "realism_score": 0.8775,
+     "substitute_id": "C07",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -5.26,
+     "cost_delta_gbp_per_kg": -1.0,
+     "env_delta": 0.0,
+     "nutrition_delta": -0.06,
+     "original_id": "P25",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -1.4728,
+     "realism_score": 0.9067,
+     "substitute_id": "P23",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -2.25,
+     "cost_delta": 2.42,
+     "cost_delta_gbp_per_kg": 0.46,
+     "env_delta": -4.8,
+     "nutrition_delta": -4.12,
+     "original_id": "D14",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -1.5412,
+     "realism_score": 1.0,
+     "substitute_id": "D02",
+     "supply_stability": 0.7264
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -2.58,
+     "cost_delta_gbp_per_kg": -0.49,
+     "env_delta": 0.0,
+     "nutrition_delta": -4.03,
+     "original_id": "V17",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -1.6188,
+     "realism_score": 0.8775,
+     "substitute_id": "V05",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -5.47,
+     "cost_delta_gbp_per_kg": -1.04,
+     "env_delta": 0.0,
+     "nutrition_delta": -3.01,
+     "original_id": "V08",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -2.2287,
+     "realism_score": 0.7958,
+     "substitute_id": "V07",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -6.21,
+     "cost_delta_gbp_per_kg": -1.18,
+     "env_delta": 0.0,
+     "nutrition_delta": -2.22,
+     "original_id": "P29",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -2.2605,
+     "realism_score": 0.9708,
+     "substitute_id": "P26",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": 0.0,
+     "cost_delta_gbp_per_kg": 0.0,
+     "env_delta": 0.0,
+     "nutrition_delta": -11.23,
+     "original_id": "C14",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -2.5204,
+     "realism_score": 0.8775,
+     "substitute_id": "C13",
+     "supply_stability": 0.6912
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.91,
+     "cost_delta": -1.16,
+     "cost_delta_gbp_per_kg": -0.22,
+     "env_delta": -0.23,
+     "nutrition_delta": -11.58,
+     "original_id": "C05",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -3.0434,
+     "realism_score": 0.7775,
+     "substitute_id": "C04",
+     "supply_stability": 0.5111
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -16.09,
+     "cost_delta_gbp_per_kg": -3.06,
+     "env_delta": 0.0,
+     "nutrition_delta": 2.89,
+     "original_id": "P28",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -3.9638,
+     "realism_score": 0.8775,
+     "substitute_id": "P10",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -16.41,
+     "cost_delta_gbp_per_kg": -3.12,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.23,
+     "original_id": "F05",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": -4.6838,
+     "realism_score": 0.9708,
+     "substitute_id": "F06",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -2.63,
+     "cost_delta_gbp_per_kg": -0.5,
+     "env_delta": 0.0,
+     "nutrition_delta": -20.32,
+     "original_id": "P22",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": -5.4665,
+     "realism_score": 0.9067,
+     "substitute_id": "P23",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -1.34,
+     "cost_delta": -1.32,
+     "cost_delta_gbp_per_kg": -0.25,
+     "env_delta": -3.07,
+     "nutrition_delta": -21.55,
+     "original_id": "P17",
+     "pareto_front_size": 3,
+     "pareto_rank": 1,
+     "preference_score": -6.2736,
+     "realism_score": 0.7383,
+     "substitute_id": "P15",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -1.63,
+     "cost_delta_gbp_per_kg": -0.31,
+     "env_delta": 0.0,
+     "nutrition_delta": -25.68,
+     "original_id": "P13",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": -6.4336,
+     "realism_score": 0.9183,
+     "substitute_id": "P14",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -13.78,
+     "cost_delta_gbp_per_kg": -2.62,
+     "env_delta": 0.0,
+     "nutrition_delta": -11.98,
+     "original_id": "V16",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -6.7833,
+     "realism_score": 0.722,
+     "substitute_id": "V15",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -17.57,
+     "cost_delta_gbp_per_kg": -3.34,
+     "env_delta": 0.0,
+     "nutrition_delta": -9.37,
+     "original_id": "F23",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -7.2838,
+     "realism_score": 1.0,
+     "substitute_id": "F22",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -8.2,
+     "cost_delta_gbp_per_kg": -1.56,
+     "env_delta": 0.0,
+     "nutrition_delta": -23.61,
+     "original_id": "P32",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": -7.8585,
+     "realism_score": 0.7883,
+     "substitute_id": "P33",
+     "supply_stability": 0.6152
+    },
+    {
+     "carbon_delta_kg_per_kg": 2.8,
+     "cost_delta": -24.51,
+     "cost_delta_gbp_per_kg": -4.66,
+     "env_delta": -11.04,
+     "nutrition_delta": 7.51,
+     "original_id": "P19",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -8.5999,
+     "realism_score": 0.4958,
+     "substitute_id": "P22",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -59.76,
+     "cost_delta": -2.74,
+     "cost_delta_gbp_per_kg": -0.52,
+     "env_delta": -25.91,
+     "nutrition_delta": -6.22,
+     "original_id": "P35",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -9.7621,
+     "realism_score": 1.0,
+     "substitute_id": "P38",
+     "supply_stability": 0.722
+    },
+    {
+     "carbon_delta_kg_per_kg": 1.56,
+     "cost_delta": -36.95,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 2.24,
+     "nutrition_delta": 0.26,
+     "original_id": "V04",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -10.0588,
+     "realism_score": 0.795,
+     "substitute_id": "V13",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -36.95,
+     "cost_delta_gbp_per_kg": null,
+     "env_delta": 0.0,
+     "nutrition_delta": 0.62,
+     "original_id": "F16",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -10.6329,
+     "realism_score": 0.9708,
+     "substitute_id": "F15",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": 0.0,
+     "cost_delta": -47.5,
+     "cost_delta_gbp_per_kg": -9.03,
+     "env_delta": 0.0,
+     "nutrition_delta": 2.89,
+     "original_id": "P11",
+     "pareto_front_size": 1,
+     "pareto_rank": 1,
+     "preference_score": -13.2015,
+     "realism_score": 0.8393,
+     "substitute_id": "P10",
+     "supply_stability": 0.5
+    },
+    {
+     "carbon_delta_kg_per_kg": -87.17,
+     "cost_delta": -37.56,
+     "cost_delta_gbp_per_kg": -7.14,
+     "env_delta": -58.85,
+     "nutrition_delta": 4.44,
+     "original_id": "P39",
+     "pareto_front_size": 2,
+     "pareto_rank": 1,
+     "preference_score": -27.182,
+     "realism_score": 1.0,
+     "substitute_id": "P36",
+     "supply_stability": 0.722
+    }
+   ]
+  }
+ },
+ "supply_pressure": {
+  "food_category_pressure": {
+   "beef": 0.278,
+   "bread": 0.4889,
+   "cereals": 0.3088,
+   "dairy": 0.2736,
+   "eggs": 0.4046,
+   "pork": 0.3848,
+   "poultry": 0.3971
+  },
+  "grain_pressure": {
+   "Barley": 0.1925,
+   "Oats": 0.1126,
+   "Wheat": 0.4889
+  }
+ }
+}

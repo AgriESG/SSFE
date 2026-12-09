@@ -6,7 +6,9 @@
 # AHDB publishes on Mondays (Friday spot prices). Export the file from
 # https://ahdb.org.uk/cereals-oilseeds/feed-ingredient-prices, then run this.
 # It checks the file loads exactly as the API will load it, shows what will
-# change, and only then commits and pushes. Render deploys on push.
+# change, and only then commits to a new branch and opens a pull request.
+# main is protected, so nothing is pushed to it directly; merging the PR
+# (after CI passes) is what makes Render deploy.
 
 set -euo pipefail
 
@@ -60,13 +62,27 @@ print(load_feed_series(sys.argv[1]).index[-1].date().isoformat())
 EOF
 )"
 
-read -r -p "Replace the live file and push to deploy? [y/N] " ok
+cd "$REPO"
+if [[ -n "$(git status --porcelain -- "$LIVE")" ]]; then
+  echo "✗ $LIVE has uncommitted changes; commit or discard them first." >&2
+  exit 1
+fi
+command -v gh >/dev/null || { echo "✗ GitHub CLI (gh) is required to open the PR." >&2; exit 1; }
+
+read -r -p "Open a pull request replacing the live file? [y/N] " ok
 [[ "$ok" == [yY] ]] || { echo "Cancelled; nothing changed."; exit 0; }
 
+BRANCH="data/feed-prices-$AS_OF"
+git fetch -q origin main
+git switch -q -c "$BRANCH" origin/main
 cp "$NEW" "$LIVE"
-cd "$REPO"
-git add "$LIVE"
+# Record this week's signal in the permanent evidence log (issue #18).
+"$PY" -B scripts/log_feed_signal.py --source "scripts/refresh_feed.sh"
+git add "$LIVE" backend/data/signals/pork_feed_signal_log.csv
 git commit -q -m "Refresh UK feed ingredient prices (AHDB, through $AS_OF)"
-git push -q origin HEAD
-echo "✓ Pushed. Render will redeploy in a few minutes; then check"
+git push -q -u origin "$BRANCH"
+gh pr create --base main --head "$BRANCH" \
+  --title "Refresh UK feed ingredient prices (AHDB, through $AS_OF)" \
+  --body "Weekly manual refresh via scripts/refresh_feed.sh. The new file loaded through the API's own loader before this PR was opened."
+echo "✓ Pull request opened. After CI passes, merge it; Render redeploys on merge. Then check"
 echo "  https://agriesg-api.onrender.com/feed-cost-pressure shows as_of near $AS_OF."
