@@ -91,3 +91,20 @@ def test_scoring_matches_snapshot():
         SNAPSHOT.write_text(json.dumps(snap, indent=1, sort_keys=True) + "\n")
         pytest.skip("snapshot updated; review the diff")
     _assert_close(snap, json.loads(SNAPSHOT.read_text()))
+
+
+def test_realism_threshold_override_takes_effect():
+    """Issue #24: filter_by_realism(threshold=...) used to ignore its argument."""
+    from engines.behavioural_realism import REALISM_THRESHOLD, filter_by_realism
+
+    main.get_data()
+    _, subs, _ = main.get_data()
+    candidates = [{"original_id": str(r.food_id), "substitute_id": str(r.substitute_food_id)}
+                  for r in subs.itertuples()]
+    default = filter_by_realism(candidates, main._food_lookup)
+    same = filter_by_realism(candidates, main._food_lookup, threshold=REALISM_THRESHOLD)
+    none_pass = filter_by_realism(candidates, main._food_lookup, threshold=1.01)
+    all_pass = filter_by_realism(candidates, main._food_lookup, threshold=0.0)
+    assert len(default) == len(same)
+    assert none_pass == []
+    assert len(all_pass) == len(candidates) >= len(default)

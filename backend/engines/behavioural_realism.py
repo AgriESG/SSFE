@@ -395,7 +395,10 @@ def filter_by_realism(
         enriched['realism_effort_score'] = realism['effort_score']
         enriched['realism_data_completeness'] = realism['data_completeness']
 
-        if realism['passes_threshold']:
+        # Compare against active_threshold so the `threshold` argument takes
+        # effect. With no override it equals REALISM_THRESHOLD, the value
+        # passes_threshold uses, so default results are unchanged.
+        if realism['realism_score'] >= active_threshold:
             passed.append(enriched)
         else:
             filtered.append(enriched)

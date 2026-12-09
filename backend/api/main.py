@@ -1034,7 +1034,6 @@ def optimise_basket(request: BasketRequest):
     # naming it would overstate the connection.
     PROVENANCE_THRESHOLD = 0.20
 
-    cat_pressure = _supply_pressure.get("food_category_pressure", {}) or {}
     grain_pressure = _supply_pressure.get("grain_pressure", {}) or {}
     measures = _supply_pressure.get("measures_used", {}) or {}
 
