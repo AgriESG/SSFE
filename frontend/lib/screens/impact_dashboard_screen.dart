@@ -31,6 +31,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
   double _totalWater = 0;
   double _totalLand = 0;
   double _totalCost = 0;
+  int _unpricedCount = 0;
   double _totalProtein = 0;
   double _totalCalories = 0;
   double _totalFibre = 0;
@@ -98,12 +99,14 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
 
       double carbon = 0, water = 0, land = 0, cost = 0,
              protein = 0, calories = 0, fibre = 0;
+      var unpriced = 0;
 
       for (final item in enrichedBasket) {
         carbon   += item.totalCarbon;
         water    += item.totalWater;
         land     += item.totalLand;
         cost     += item.totalPrice;
+        if (!item.hasPrice) unpriced++;
         protein  += item.totalProtein;
         calories += item.totalCalories;
         fibre    += item.totalFibre;
@@ -115,6 +118,7 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
           _totalWater    = water;
           _totalLand     = land;
           _totalCost     = cost;
+          _unpricedCount = unpriced;
           _totalProtein  = protein;
           _totalCalories = calories;
           _totalFibre    = fibre;
@@ -438,6 +442,10 @@ class _ImpactDashboardScreenState extends State<ImpactDashboardScreen>
           unit: '/week',
           hugeIcon: HugeIcons.strokeRoundedCoinsPound,
           color: AppColors.costColor,
+          // Unpriced items add nothing to the total, so say how many there are.
+          changeText: _unpricedCount > 0
+              ? 'Excludes $_unpricedCount without a price'
+              : null,
         ),
         MetricCard(
           label: 'Land Use',

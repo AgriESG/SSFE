@@ -280,12 +280,21 @@ def get_data():
         _resolver = FoodResolver(list(zip(_foods["food_id"], _foods["Food_name"])))
 
         # Best price per kg: Aldi -> ASDA -> Tesco
+        # A 0 in a retailer column means "no price at that retailer", not
+        # "free", so it must not stop the fallback to the next retailer.
+        # Nine foods have 0 at Aldi but real ASDA and Tesco prices.
+        for col in ("aldi_price_per_kg", "asda_price_per_kg", "tesco_price_per_kg"):
+            _prices.loc[_prices[col] <= 0, col] = np.nan
         _prices["best_price_per_kg"] = (
             _prices["aldi_price_per_kg"]
             .fillna(_prices["asda_price_per_kg"])
             .fillna(_prices["tesco_price_per_kg"])
-            .fillna(0.0)
         )
+        # Foods with no retailer price stay NaN (reported as null), never 0.0.
+        # The dataset also records some missing prices as 0, so a non-positive
+        # best price is treated as missing too. Applied after the retailer
+        # fallback, so which retailer's price is chosen does not change.
+        _prices.loc[_prices["best_price_per_kg"] <= 0, "best_price_per_kg"] = np.nan
 
         # Score normalisation bounds
         # Note: column is 'Carbon' in updated dataset (was 'Carbon_footprint')
@@ -295,7 +304,10 @@ def get_data():
             "land":    (_foods["Land"].min(),    _foods["Land"].max()),
             "protein": (_foods["Protein"].min(), _foods["Protein"].max()),
             "fibre":   (_foods["Fibre"].min(),   _foods["Fibre"].max()),
-            "price":   (_prices["best_price_per_kg"].min(), _prices["best_price_per_kg"].max()),
+            # Lower bound fixed at 0.0. Missing prices used to be filled with
+            # 0.0, which made 0.0 the minimum; fixing it here keeps every cost
+            # score identical now that missing prices are left empty.
+            "price":   (0.0, _prices["best_price_per_kg"].max()),
         }
 
         # Build food lookup dict for realism filter
@@ -426,6 +438,7 @@ def build_rationale(
     cost_d: float,
     nut_d: float,
     supply_clause: Optional[str],
+    prices_known: bool = True,
 ) -> str:
     """
     Compose the human-readable rationale.
@@ -438,6 +451,12 @@ def build_rationale(
     """
     # Signs follow the delta fields: positive is an improvement on that
     # dimension, negative a trade-off, so each figure reconciles directly.
+    #
+    # When either food has no retailer price its cost score is the neutral
+    # default, so the cost delta measures nothing and no price claim is made.
+    # Text only: the ranking still uses the delta.
+    if not prices_known:
+        cost_d = 0.0
     parts = []
     if env_d >= SCORE_CLAIM_THRESHOLD:
         parts.append(f"lower environmental impact (+{env_d:.0f} pts)")
@@ -513,7 +532,9 @@ def get_food_by_id(food_id: str):
         return None, None
     row = row.iloc[0]
     p_row = prices[prices["food_id"] == food_id]
-    price = float(p_row["best_price_per_kg"].iloc[0]) if not p_row.empty else None
+    price = None
+    if not p_row.empty and pd.notna(p_row["best_price_per_kg"].iloc[0]):
+        price = float(p_row["best_price_per_kg"].iloc[0])
     return row, price
 
 
@@ -572,7 +593,8 @@ def get_food(food_id: str):
             "water_litres":   float(row["Water"]),
             "land_m2":        float(row["Land"]),
         },
-        "price_per_kg_gbp": float(price) if price else 0.0,
+        "price_per_kg_gbp": price,
+        "price_available":  price is not None,
         "scores": scores,
     }
 
@@ -599,7 +621,8 @@ def calculate_impact(request: BasketRequest):
             "food_name":  str(row["Food_name"]),
             "role":       str(row["role_norm"]),
             **scores,
-            "price_per_kg": float(price) if price else 0.0,
+            "price_per_kg": price,
+            "price_available": price is not None,
         })
 
     avg_env  = round(np.mean([i["env"] for i in items]), 2)
@@ -612,6 +635,7 @@ def calculate_impact(request: BasketRequest):
         "avg_nutrition_score": avg_nut,
         "avg_cost_score":      avg_cost,
         "items":               items,
+        "items_without_price": [i["food_id"] for i in items if not i["price_available"]],
         "not_found":           [u["input"] for u in unmatched],
         "resolved_items":      resolved,
         "unmatched":           unmatched,
@@ -780,7 +804,11 @@ def optimise_basket(request: BasketRequest):
             sub_stability=best.get("supply_stability"),
         )
 
-        rationale = build_rationale(env_d, cost_d, nut_d, supply_clause)
+        _, best_sub_price = get_food_by_id(str(best_sub_id))
+        rationale = build_rationale(
+            env_d, cost_d, nut_d, supply_clause,
+            prices_known=orig_price is not None and best_sub_price is not None,
+        )
 
         # ── Build substitution response ─────────────────────────────────────
         # Backward compatible fields preserved from v0.2.0

@@ -282,7 +282,34 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
       widget.originalBasket.fold(0.0, (sum, i) => sum + i.totalPrice);
   double get _currentCost =>
       _displayBasket.fold(0.0, (sum, i) => sum + i.totalPrice);
-  double get _costSaved => _originalCost - _currentCost;
+
+  /// Saving from swaps where both foods have a known price. A swap to or from
+  /// an unpriced food has no money figure, rather than one against £0.
+  double get _costSaved {
+    final original = widget.originalBasket;
+    final current = _displayBasket;
+    var saved = 0.0;
+    for (var i = 0; i < original.length; i++) {
+      if (original[i].hasPrice && current[i].hasPrice) {
+        saved += original[i].totalPrice - current[i].totalPrice;
+      }
+    }
+    return saved;
+  }
+
+  /// Accepted swaps whose price change is unknown.
+  int get _unpricedSwaps {
+    final original = widget.originalBasket;
+    final current = _displayBasket;
+    var n = 0;
+    for (var i = 0; i < original.length; i++) {
+      if (original[i].id != current[i].id &&
+          !(original[i].hasPrice && current[i].hasPrice)) {
+        n++;
+      }
+    }
+    return n;
+  }
 
   double get _originalCarbon =>
       widget.originalBasket.fold(0.0, (sum, i) => sum + i.totalCarbon);
@@ -336,6 +363,9 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
   bool get _isWin => _anyBetter && !_anyWorse;
 
   String get _costLine {
+    if (_activeSwaps > 0 && _unpricedSwaps == _activeSwaps) {
+      return 'Price unknown';
+    }
     if (_costSaved.abs() < _penceBand) return 'Same price';
     final amount = '£${_costSaved.abs().toStringAsFixed(2)}';
     return _costSaved > 0 ? '$amount less' : '$amount more';
@@ -729,7 +759,7 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${item.quantity}kg · £${item.totalPrice.toStringAsFixed(2)} · ${item.totalCarbon.toStringAsFixed(2)} kg CO₂',
+                  '${item.quantity}kg · ${item.hasPrice ? '£${item.totalPrice.toStringAsFixed(2)}' : 'no price'} · ${item.totalCarbon.toStringAsFixed(2)} kg CO₂',
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,

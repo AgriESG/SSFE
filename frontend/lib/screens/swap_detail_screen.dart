@@ -195,15 +195,26 @@ class _SwapDetailScreenState extends State<SwapDetailScreen>
             title: 'Economic & Nutritional',
             subtitle: 'Cost efficiency and health profile',
           ),
-          _buildComparisonBar(
-            'Price',
-            '£${orig.pricePerKg.toStringAsFixed(2)}/kg',
-            '£${swap.pricePerKg.toStringAsFixed(2)}/kg',
-            orig.pricePerKg,
-            swap.pricePerKg,
-            AppColors.costColor,
-            lowerIsBetter: true,
-          ),
+          if (orig.hasPrice && swap.hasPrice)
+            _buildComparisonBar(
+              'Price',
+              '£${orig.pricePerKg.toStringAsFixed(2)}/kg',
+              '£${swap.pricePerKg.toStringAsFixed(2)}/kg',
+              orig.pricePerKg,
+              swap.pricePerKg,
+              AppColors.costColor,
+              lowerIsBetter: true,
+            )
+          else
+            Text(
+              'Price: no retailer price for '
+              '${!orig.hasPrice && !swap.hasPrice ? 'either food' : (!orig.hasPrice ? orig.name : swap.name)}, '
+              'so prices are not compared.',
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textSecondary,
+              ),
+            ),
           const SizedBox(height: 12),
           _buildNutritionComparison(orig, swap),
           const SizedBox(height: 24),
