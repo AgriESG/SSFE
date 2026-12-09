@@ -128,7 +128,6 @@ The /optimise-basket endpoint runs a three-stage pipeline:
 """
 
 import math
-import asyncio
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -151,7 +150,7 @@ from engines.feed_cost_pressure import (
     load_feed_series,
     VALIDATED_CATEGORIES as FEED_VALIDATED_CATEGORIES,
 )
-from api.metrics import RequestCounterMiddleware, router as metrics_router, _pipeline
+from api.metrics import RequestCounterMiddleware, record, router as metrics_router
 
 # ---------------------------------------------------------------------------
 # App setup
@@ -1154,6 +1153,6 @@ async def swap_feedback(request: SwapFeedbackRequest):
         f"m:swappair:{pair}:{outcome}",
     ]
     # Fire and forget — telemetry must never slow or fail the app.
-    asyncio.create_task(_pipeline([["INCR", k] for k in keys]))
+    record([["INCR", k] for k in keys])
 
     return {"status": "recorded", "outcome": outcome}
