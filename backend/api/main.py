@@ -139,6 +139,7 @@ from typing import Optional
 
 from services.data_loader import load_food_data
 from services.food_resolver import FoodResolver
+from api import schemas
 from engines.supply_pressure import (
     get_supply_pressure_index,
     FOOD_CATEGORY_WEIGHTS,
@@ -555,17 +556,17 @@ class FoodSearchRequest(BaseModel):
 # Endpoints
 # ---------------------------------------------------------------------------
 
-@app.get("/")
+@app.get("/", response_model=schemas.RootResponse)
 def root():
     return {"message": "AgriESG Food Optimisation API", "version": "0.3.6"}
 
 
-@app.get("/health")
+@app.get("/health", response_model=schemas.HealthResponse)
 def health():
     return {"status": "ok"}
 
 
-@app.get("/foods")
+@app.get("/foods", response_model=schemas.FoodListResponse)
 def list_foods():
     foods, _, _ = get_data()
     out = foods[["food_id", "Food_name", "Category", "role_norm"]].copy()
@@ -573,7 +574,7 @@ def list_foods():
     return {"foods": out.to_dict(orient="records"), "total": len(out)}
 
 
-@app.get("/foods/{food_id}")
+@app.get("/foods/{food_id}", response_model=schemas.FoodDetailResponse)
 def get_food(food_id: str):
     row, price = get_food_by_id(food_id.upper())
     if row is None:
@@ -599,7 +600,7 @@ def get_food(food_id: str):
     }
 
 
-@app.post("/calculate-impact")
+@app.post("/calculate-impact", response_model=schemas.CalculateImpactResponse)
 def calculate_impact(request: BasketRequest):
     if not request.basket:
         raise HTTPException(status_code=400, detail="Basket cannot be empty")
@@ -642,7 +643,7 @@ def calculate_impact(request: BasketRequest):
     }
 
 
-@app.post("/optimise-basket")
+@app.post("/optimise-basket", response_model=schemas.OptimiseBasketResponse)
 def optimise_basket(request: BasketRequest):
     """
     Core endpoint — three-stage optimisation pipeline.
@@ -1041,7 +1042,7 @@ def optimise_basket(request: BasketRequest):
     }
 
 
-@app.get("/feed-cost-pressure")
+@app.get("/feed-cost-pressure", response_model=schemas.FeedCostPressureResponse)
 def feed_cost_pressure_endpoint():
     """
     Feed cost pressure, derived from AHDB weekly feed ingredient prices.
@@ -1067,7 +1068,7 @@ def feed_cost_pressure_endpoint():
     }
 
 
-@app.post("/search-foods")
+@app.post("/search-foods", response_model=schemas.SearchFoodsResponse)
 def search_foods(request: FoodSearchRequest):
     foods, _, _ = get_data()
     q = request.query.strip().lower()
@@ -1080,7 +1081,7 @@ def search_foods(request: FoodSearchRequest):
     }
 
 
-@app.get("/get-seasonal-foods")
+@app.get("/get-seasonal-foods", response_model=schemas.SeasonalFoodsResponse)
 def get_seasonal_foods(category: Optional[str] = None):
     foods, _, prices = get_data()
     seasonal = prices.dropna(subset=["seasonal_note"])
@@ -1093,7 +1094,7 @@ def get_seasonal_foods(category: Optional[str] = None):
     }
 
 
-@app.get("/supply-pressure")
+@app.get("/supply-pressure", response_model=schemas.SupplyPressureResponse)
 def supply_pressure():
     """
     Expose current Supply Pressure Index scores.
@@ -1138,7 +1139,7 @@ class SwapFeedbackRequest(BaseModel):
     accepted: bool = Field(..., description="true if the user accepted the swap, false if dismissed")
 
 
-@app.post("/swap-feedback")
+@app.post("/swap-feedback", response_model=schemas.SwapFeedbackResponse)
 async def swap_feedback(request: SwapFeedbackRequest):
     """
     Record a user's accept/dismiss decision on a suggested swap.
