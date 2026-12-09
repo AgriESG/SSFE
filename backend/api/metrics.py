@@ -13,12 +13,16 @@ Design notes:
   endpoints are counted.
 - Counting is fire-and-forget in a background task: if Upstash is slow
   or down, API responses are never delayed and never fail because of
-  metrics.
+  metrics. Failures are logged (logger "agriesg.metrics"), not swallowed.
+- Every status is counted, including 5xx, and an unhandled exception is
+  counted as a 500 before it propagates, so error rates are visible.
 - Endpoints are counted by their route TEMPLATE, not the raw path, so
   /foods/C01 and /foods/P29 both count as one endpoint (foods_food_id)
   instead of spawning a separate counter per food ID.
 - Keys:
     m:total                          -> all counted requests ever
+    m:status:<class>                 -> by status class: 2xx, 4xx, 5xx
+    m:status:<class>:daily:<date>    -> by status class per day
     m:endpoint:<slug>                -> per-endpoint total
     m:daily:<YYYY-MM-DD>             -> all counted requests that day
     m:endpoint:<slug>:daily:<date>   -> per-endpoint per day
@@ -26,6 +30,7 @@ Design notes:
 
 import asyncio
 import datetime
+import logging
 import os
 
 import httpx
@@ -50,9 +55,15 @@ EXCLUDED_PATHS = {
 
 _HEADERS = {"Authorization": f"Bearer {UPSTASH_TOKEN}"}
 
+logger = logging.getLogger("agriesg.metrics")
+
+# Strong references to in-flight telemetry tasks: asyncio only keeps weak
+# references, so an unreferenced task can be garbage-collected mid-flight.
+_pending: set[asyncio.Task] = set()
+
 
 async def _pipeline(commands):
-    """Send a batch of Redis commands to Upstash. Never raises."""
+    """Send a batch of Redis commands to Upstash. Never raises; logs failures."""
     if not UPSTASH_URL or not UPSTASH_TOKEN:
         return None
     try:
@@ -60,9 +71,33 @@ async def _pipeline(commands):
             r = await client.post(
                 f"{UPSTASH_URL}/pipeline", headers=_HEADERS, json=commands
             )
-            return r.json()
-    except Exception:
+        if r.status_code >= 400:
+            logger.warning("telemetry write failed: Upstash HTTP %s", r.status_code)
+            return None
+        return r.json()
+    except Exception as exc:
+        logger.warning("telemetry write failed: %s: %s", type(exc).__name__, exc)
         return None
+
+
+def record(commands):
+    """Fire-and-forget a telemetry write without delaying the response."""
+    task = asyncio.create_task(_pipeline(commands))
+    _pending.add(task)
+    task.add_done_callback(_pending.discard)
+    return task
+
+
+def counter_keys(slug: str, status: int, today: str) -> list[str]:
+    status_class = f"{status // 100}xx"
+    return [
+        "m:total",
+        f"m:endpoint:{slug}",
+        f"m:daily:{today}",
+        f"m:endpoint:{slug}:daily:{today}",
+        f"m:status:{status_class}",
+        f"m:status:{status_class}:daily:{today}",
+    ]
 
 
 def _slug_for(request, path):
@@ -82,20 +117,24 @@ def _slug_for(request, path):
 
 class RequestCounterMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request, call_next):
-        response = await call_next(request)
         path = request.url.path
-        if path not in EXCLUDED_PATHS and response.status_code < 500:
-            today = datetime.date.today().isoformat()
-            slug = _slug_for(request, path)
-            keys = [
-                "m:total",
-                f"m:endpoint:{slug}",
-                f"m:daily:{today}",
-                f"m:endpoint:{slug}:daily:{today}",
-            ]
-            # Fire and forget: never delays or breaks the response.
-            asyncio.create_task(_pipeline([["INCR", k] for k in keys]))
+        try:
+            response = await call_next(request)
+        except Exception:
+            # An unhandled error becomes a 500; count it, then let it propagate.
+            self._count(request, path, 500)
+            raise
+        self._count(request, path, response.status_code)
         return response
+
+    @staticmethod
+    def _count(request, path, status):
+        if path in EXCLUDED_PATHS:
+            return
+        today = datetime.date.today().isoformat()
+        keys = counter_keys(_slug_for(request, path), status, today)
+        # Fire and forget: never delays or breaks the response.
+        record([["INCR", k] for k in keys])
 
 
 router = APIRouter()
