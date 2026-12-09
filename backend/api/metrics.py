@@ -45,6 +45,7 @@ METRICS_TOKEN = os.getenv("METRICS_TOKEN", "")
 EXCLUDED_PATHS = {
     "/",
     "/health",
+    "/ready",
     "/docs",
     "/openapi.json",
     "/redoc",
