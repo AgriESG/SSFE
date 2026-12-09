@@ -872,6 +872,15 @@ def optimise_basket(request: BasketRequest):
     # Sort by preference score descending
     substitutions.sort(key=lambda x: x["preference_score"], reverse=True)
 
+    # Anonymous count of swaps suggested, the denominator for swap feedback
+    # (issue #19). Totals only; nothing about the basket or user is stored.
+    if substitutions:
+        today = _dt.date.today().isoformat()
+        record([
+            ["INCRBY", "m:swaps_suggested", len(substitutions)],
+            ["INCRBY", f"m:swaps_suggested:daily:{today}", len(substitutions)],
+        ])
+
     # ── Crop provenance ─────────────────────────────────────────────────────
     # Which UK crops this basket actually rests on, split by whether the grain
     # is eaten directly or arrives through animal feed. The feed route is the
