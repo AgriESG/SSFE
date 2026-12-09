@@ -43,8 +43,7 @@ optimisation system incorporates agricultural supply chain intelligence
 as an optimisation objective.
 """
 
-import numpy as np
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Optional
 
 
 # ─────────────────────────────────────────────────────────────────
