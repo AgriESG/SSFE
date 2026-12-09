@@ -128,6 +128,7 @@ The /optimise-basket endpoint runs a three-stage pipeline:
 """
 
 import math
+import os
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -164,12 +165,24 @@ app = FastAPI(
     version="0.3.6",
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# CORS (issue #8). Only browsers enforce CORS; the iOS/Android app, Swagger
+# (/docs, same origin) and server-to-server callers are unaffected. No web
+# front end calls this API, so the default allowlist is empty: browsers on
+# other origins are refused. To allow one (e.g. Flutter web on localhost
+# while developing), set CORS_ALLOWED_ORIGINS to a comma-separated list.
+def parse_origins(value: str) -> list[str]:
+    """'https://a.example, http://localhost:5000/' -> ['https://a.example', 'http://localhost:5000']"""
+    return [o.strip().rstrip("/") for o in value.split(",") if o.strip()]
+
+
+CORS_ALLOWED_ORIGINS = parse_origins(os.getenv("CORS_ALLOWED_ORIGINS", ""))
+if CORS_ALLOWED_ORIGINS:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=CORS_ALLOWED_ORIGINS,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
 app.add_middleware(RequestCounterMiddleware)
 
 
