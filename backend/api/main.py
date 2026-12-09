@@ -576,7 +576,50 @@ def root():
 
 @app.get("/health", response_model=schemas.HealthResponse)
 def health():
+    """Liveness: the process is up. Does not touch the datasets."""
     return {"status": "ok"}
+
+
+@app.get(
+    "/ready",
+    response_model=schemas.ReadinessResponse,
+    responses={503: {"model": schemas.ReadinessResponse,
+                     "description": "A required dataset did not load; `checks` says which."}},
+)
+def ready():
+    """
+    Readiness: the datasets load and can be scored, plus how fresh they are.
+    200 when ready, 503 when a required dataset is missing. A stale feed price
+    is reported in `freshness` but does not make the service unready: the
+    feed signal is display only and says itself when it is stale.
+    """
+    checks = {}
+    try:
+        foods, _, prices = get_data()
+        checks["food_catalogue"] = {"ok": len(foods) > 0, "detail": f"{len(foods)} foods"}
+        checks["retailer_prices"] = {"ok": len(prices) > 0, "detail": f"{len(prices)} rows"}
+    except Exception as exc:
+        checks["food_catalogue"] = {"ok": False, "detail": type(exc).__name__}
+        return JSONResponse(status_code=503, content={"ready": False, "checks": checks})
+
+    grains = (_supply_pressure or {}).get("grain_pressure") or {}
+    checks["supply_balance_sheets"] = {"ok": bool(grains), "detail": f"{len(grains)} grains"}
+    feed = current_feed_pressure(_feed_series, "pork") if _feed_series is not None else None
+    # Optional: without it only the Price Outlook signal is unavailable.
+    checks["feed_prices"] = {"ok": feed is not None, "detail": None if feed else "unavailable"}
+
+    body = {
+        "ready": checks["food_catalogue"]["ok"] and checks["retailer_prices"]["ok"]
+                 and checks["supply_balance_sheets"]["ok"],
+        "checks": checks,
+        "freshness": {
+            "feed_prices": {k: feed.get(k) for k in ("as_of", "days_old", "stale")} if feed else {},
+            "supply_balance_sheets_vintage": (_supply_pressure or {}).get("data_vintage"),
+        },
+    }
+    if not body["ready"]:
+        return JSONResponse(status_code=503, content=body)
+    return body
 
 
 @app.get("/foods", response_model=schemas.FoodListResponse)
