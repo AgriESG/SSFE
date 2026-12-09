@@ -1157,3 +1157,10 @@ async def swap_feedback(request: SwapFeedbackRequest):
     asyncio.create_task(_pipeline([["INCR", k] for k in keys]))
 
     return {"status": "recorded", "outcome": outcome}
+
+
+# Structured request logging (issue #11). Installed last so it wraps every
+# other middleware and measures the full request.
+from api import request_logging  # noqa: E402
+
+request_logging.install(app)
