@@ -542,6 +542,27 @@ def score_food_row(food_row: pd.Series, price_per_kg: Optional[float]) -> dict:
     }
 
 
+# The app sends Dart enum names; the optimiser expects its own keys (issue #41).
+# Only exact equivalents are translated. The optimiser has no carbohydrate
+# measure, and fibre already counts in the nutrition score, so lowCarb and
+# highFibre have no honest equivalent and deliberately rank as "balanced"
+# (the optimiser's default) until a product decision defines them.
+NUTRITION_GOAL_ALIASES = {
+    "highProtein": "high_protein",
+    "lowCarb": "balanced",
+    "highFibre": "balanced",
+}
+
+
+def normalise_preferences(prefs: dict) -> dict:
+    """Translate app preference values to the optimiser's keys."""
+    out = dict(prefs)
+    goal = out.get("nutrition_goal")
+    if goal in NUTRITION_GOAL_ALIASES:
+        out["nutrition_goal"] = NUTRITION_GOAL_ALIASES[goal]
+    return out
+
+
 def _no_foods_response(unmatched: list[dict]) -> JSONResponse:
     """404 when nothing in the basket resolved. `detail` stays a plain string
     for existing clients; `unmatched` carries the did-you-mean lists."""
@@ -767,7 +788,7 @@ def optimise_basket(request: BasketRequest):
         raise HTTPException(status_code=400, detail="Basket cannot be empty")
 
     foods, subs, prices = get_data()
-    prefs = request.user_preferences or {}
+    prefs = normalise_preferences(request.user_preferences or {})
 
     # Resolve basket items: exact food_id, or a high-confidence name match.
     # Ambiguous or unknown names are reported, never scored as another food.
