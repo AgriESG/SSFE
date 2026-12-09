@@ -56,3 +56,23 @@ def test_optimise_counts_suggested_swaps(monkeypatch):
     n = len(body["substitutions"])
     suggested = [c for c in calls if c[0][1] == "m:swaps_suggested"]
     assert suggested and suggested[0][0] == ["INCRBY", "m:swaps_suggested", n]
+
+
+def test_optimise_records_telemetry_from_its_worker_thread(monkeypatch):
+    """Regression: /optimise-basket is sync, so FastAPI runs it in a worker
+    thread with no event loop; recording telemetry there must not 500."""
+    sent = []
+
+    async def fake_pipeline(commands):
+        sent.append(commands)
+
+    monkeypatch.setattr(metrics, "_pipeline", fake_pipeline)
+    with TestClient(main.app) as client:
+        r = client.post("/optimise-basket", json={"basket": ["D01", "P01", "C01"]})
+    assert r.status_code == 200
+    assert any(c[0][1] == "m:swaps_suggested" for c in sent)
+
+
+def test_record_outside_any_loop_logs_and_does_not_raise(caplog):
+    assert metrics.record([["INCR", "m:test"]]) is None
+    assert "telemetry not recorded" in caplog.text

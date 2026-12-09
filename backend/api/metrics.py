@@ -33,6 +33,8 @@ import datetime
 import logging
 import os
 
+import anyio
+import anyio.from_thread
 import httpx
 from fastapi import APIRouter, Header, HTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -79,12 +81,31 @@ async def _pipeline(commands):
         return None
 
 
-def record(commands):
-    """Fire-and-forget a telemetry write without delaying the response."""
+def _schedule(commands):
     task = asyncio.create_task(_pipeline(commands))
     _pending.add(task)
     task.add_done_callback(_pending.discard)
     return task
+
+
+def record(commands):
+    """
+    Fire-and-forget a telemetry write without delaying the response.
+
+    Safe from async code and from sync endpoints, which FastAPI runs in a
+    worker thread with no event loop: those hand the write back to the
+    server's loop. If no loop is reachable the write is skipped and logged.
+    It never raises into the request.
+    """
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        try:
+            return anyio.from_thread.run_sync(_schedule, commands)
+        except Exception as exc:
+            logger.warning("telemetry not recorded: %s: %s", type(exc).__name__, exc)
+            return None
+    return _schedule(commands)
 
 
 def counter_keys(slug: str, status: int, today: str) -> list[str]:
