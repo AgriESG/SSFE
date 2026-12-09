@@ -128,17 +128,18 @@ The /optimise-basket endpoint runs a three-stage pipeline:
 """
 
 import math
-import asyncio
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
-from typing import Optional
+import json
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from typing import Annotated, Optional
 
 from services.data_loader import load_food_data
 from services.food_resolver import FoodResolver
+from api import schemas
 from engines.supply_pressure import (
     get_supply_pressure_index,
     FOOD_CATEGORY_WEIGHTS,
@@ -151,7 +152,7 @@ from engines.feed_cost_pressure import (
     load_feed_series,
     VALIDATED_CATEGORIES as FEED_VALIDATED_CATEGORIES,
 )
-from api.metrics import RequestCounterMiddleware, router as metrics_router, _pipeline
+from api.metrics import RequestCounterMiddleware, record, router as metrics_router
 
 # ---------------------------------------------------------------------------
 # App setup
@@ -170,6 +171,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(RequestCounterMiddleware)
+
+
+@app.middleware("http")
+async def limit_body_size(request, call_next):
+    """Reject oversized bodies before they are read or parsed (issue #7)."""
+    length = request.headers.get("content-length")
+    if length is not None and length.isdigit() and int(length) > MAX_BODY_BYTES:
+        return JSONResponse(
+            status_code=422,
+            content={"detail": f"Request body too large: the limit is {MAX_BODY_BYTES} bytes."},
+        )
+    return await call_next(request)
 app.include_router(metrics_router)
 
 # ---------------------------------------------------------------------------
@@ -542,30 +555,112 @@ def get_food_by_id(food_id: str):
 # Request models
 # ---------------------------------------------------------------------------
 
+# Input limits (issue #7). Generous for real use: the whole catalogue is 113
+# foods, the longest name is under 60 characters, and the app's preferences
+# are a few hundred bytes. Anything larger is rejected with 422.
+MAX_BASKET_ITEMS = 150
+MAX_ITEM_LENGTH = 100
+MAX_QUERY_LENGTH = 100
+MAX_PREFERENCES_BYTES = 4096
+MAX_BODY_BYTES = 64 * 1024
+FOOD_ID_PATTERN = r"^[A-Za-z]{1,3}[0-9]{1,4}$"
+
+BasketEntry = Annotated[str, StringConstraints(max_length=MAX_ITEM_LENGTH)]
+
+
 class BasketRequest(BaseModel):
-    basket: list[str] = Field(..., description="List of food_ids e.g. ['P01', 'D04']")
-    user_preferences: Optional[dict] = None
+    basket: list[BasketEntry] = Field(
+        ..., max_length=MAX_BASKET_ITEMS,
+        description=f"Food IDs or names, e.g. ['P01', 'D04']. At most {MAX_BASKET_ITEMS} "
+                    f"items of up to {MAX_ITEM_LENGTH} characters each.",
+    )
+    user_preferences: Optional[dict] = Field(
+        None, description=f"Onboarding preferences; at most {MAX_PREFERENCES_BYTES} bytes as JSON.",
+    )
+
+    @field_validator("user_preferences")
+    @classmethod
+    def _bounded_preferences(cls, v):
+        if v is not None and len(json.dumps(v)) > MAX_PREFERENCES_BYTES:
+            raise ValueError(f"user_preferences must be at most {MAX_PREFERENCES_BYTES} bytes as JSON")
+        return v
 
 
 class FoodSearchRequest(BaseModel):
-    query: str
+    query: str = Field(..., max_length=MAX_QUERY_LENGTH)
 
 
 # ---------------------------------------------------------------------------
 # Endpoints
 # ---------------------------------------------------------------------------
 
-@app.get("/")
+# Documented error responses (issue #6). 422 is added by FastAPI for every
+# endpoint that takes input; 400 and 404 are listed where the code raises them.
+_FOOD_404 = {404: {"model": schemas.ErrorResponse, "description": "No food has this ID."}}
+_BASKET_ERRORS = {
+    400: {"model": schemas.ErrorResponse, "description": "The basket is empty."},
+    404: {
+        "model": schemas.BasketNotFoundResponse,
+        "description": "Nothing in the basket matched a food. `unmatched` lists each input "
+                       "with the reason (ambiguous or unknown) and did-you-mean suggestions.",
+    },
+}
+
+
+@app.get("/", response_model=schemas.RootResponse)
 def root():
     return {"message": "AgriESG Food Optimisation API", "version": "0.3.6"}
 
 
-@app.get("/health")
+@app.get("/health", response_model=schemas.HealthResponse)
 def health():
+    """Liveness: the process is up. Does not touch the datasets."""
     return {"status": "ok"}
 
 
-@app.get("/foods")
+@app.get(
+    "/ready",
+    response_model=schemas.ReadinessResponse,
+    responses={503: {"model": schemas.ReadinessResponse,
+                     "description": "A required dataset did not load; `checks` says which."}},
+)
+def ready():
+    """
+    Readiness: the datasets load and can be scored, plus how fresh they are.
+    200 when ready, 503 when a required dataset is missing. A stale feed price
+    is reported in `freshness` but does not make the service unready: the
+    feed signal is display only and says itself when it is stale.
+    """
+    checks = {}
+    try:
+        foods, _, prices = get_data()
+        checks["food_catalogue"] = {"ok": len(foods) > 0, "detail": f"{len(foods)} foods"}
+        checks["retailer_prices"] = {"ok": len(prices) > 0, "detail": f"{len(prices)} rows"}
+    except Exception as exc:
+        checks["food_catalogue"] = {"ok": False, "detail": type(exc).__name__}
+        return JSONResponse(status_code=503, content={"ready": False, "checks": checks})
+
+    grains = (_supply_pressure or {}).get("grain_pressure") or {}
+    checks["supply_balance_sheets"] = {"ok": bool(grains), "detail": f"{len(grains)} grains"}
+    feed = current_feed_pressure(_feed_series, "pork") if _feed_series is not None else None
+    # Optional: without it only the Price Outlook signal is unavailable.
+    checks["feed_prices"] = {"ok": feed is not None, "detail": None if feed else "unavailable"}
+
+    body = {
+        "ready": checks["food_catalogue"]["ok"] and checks["retailer_prices"]["ok"]
+                 and checks["supply_balance_sheets"]["ok"],
+        "checks": checks,
+        "freshness": {
+            "feed_prices": {k: feed.get(k) for k in ("as_of", "days_old", "stale")} if feed else {},
+            "supply_balance_sheets_vintage": (_supply_pressure or {}).get("data_vintage"),
+        },
+    }
+    if not body["ready"]:
+        return JSONResponse(status_code=503, content=body)
+    return body
+
+
+@app.get("/foods", response_model=schemas.FoodListResponse)
 def list_foods():
     foods, _, _ = get_data()
     out = foods[["food_id", "Food_name", "Category", "role_norm"]].copy()
@@ -573,7 +668,7 @@ def list_foods():
     return {"foods": out.to_dict(orient="records"), "total": len(out)}
 
 
-@app.get("/foods/{food_id}")
+@app.get("/foods/{food_id}", response_model=schemas.FoodDetailResponse, responses=_FOOD_404)
 def get_food(food_id: str):
     row, price = get_food_by_id(food_id.upper())
     if row is None:
@@ -599,7 +694,7 @@ def get_food(food_id: str):
     }
 
 
-@app.post("/calculate-impact")
+@app.post("/calculate-impact", response_model=schemas.CalculateImpactResponse, responses=_BASKET_ERRORS)
 def calculate_impact(request: BasketRequest):
     if not request.basket:
         raise HTTPException(status_code=400, detail="Basket cannot be empty")
@@ -642,7 +737,7 @@ def calculate_impact(request: BasketRequest):
     }
 
 
-@app.post("/optimise-basket")
+@app.post("/optimise-basket", response_model=schemas.OptimiseBasketResponse, responses=_BASKET_ERRORS)
 def optimise_basket(request: BasketRequest):
     """
     Core endpoint — three-stage optimisation pipeline.
@@ -873,6 +968,15 @@ def optimise_basket(request: BasketRequest):
     # Sort by preference score descending
     substitutions.sort(key=lambda x: x["preference_score"], reverse=True)
 
+    # Anonymous count of swaps suggested, the denominator for swap feedback
+    # (issue #19). Totals only; nothing about the basket or user is stored.
+    if substitutions:
+        today = _dt.date.today().isoformat()
+        record([
+            ["INCRBY", "m:swaps_suggested", len(substitutions)],
+            ["INCRBY", f"m:swaps_suggested:daily:{today}", len(substitutions)],
+        ])
+
     # ── Crop provenance ─────────────────────────────────────────────────────
     # Which UK crops this basket actually rests on, split by whether the grain
     # is eaten directly or arrives through animal feed. The feed route is the
@@ -1041,7 +1145,7 @@ def optimise_basket(request: BasketRequest):
     }
 
 
-@app.get("/feed-cost-pressure")
+@app.get("/feed-cost-pressure", response_model=schemas.FeedCostPressureResponse)
 def feed_cost_pressure_endpoint():
     """
     Feed cost pressure, derived from AHDB weekly feed ingredient prices.
@@ -1067,7 +1171,7 @@ def feed_cost_pressure_endpoint():
     }
 
 
-@app.post("/search-foods")
+@app.post("/search-foods", response_model=schemas.SearchFoodsResponse)
 def search_foods(request: FoodSearchRequest):
     foods, _, _ = get_data()
     q = request.query.strip().lower()
@@ -1080,7 +1184,7 @@ def search_foods(request: FoodSearchRequest):
     }
 
 
-@app.get("/get-seasonal-foods")
+@app.get("/get-seasonal-foods", response_model=schemas.SeasonalFoodsResponse)
 def get_seasonal_foods(category: Optional[str] = None):
     foods, _, prices = get_data()
     seasonal = prices.dropna(subset=["seasonal_note"])
@@ -1093,7 +1197,7 @@ def get_seasonal_foods(category: Optional[str] = None):
     }
 
 
-@app.get("/supply-pressure")
+@app.get("/supply-pressure", response_model=schemas.SupplyPressureResponse)
 def supply_pressure():
     """
     Expose current Supply Pressure Index scores.
@@ -1133,12 +1237,25 @@ import datetime as _dt
 
 
 class SwapFeedbackRequest(BaseModel):
-    original_id: str = Field(..., description="food_id of the original item, e.g. 'P01'")
-    substitute_id: str = Field(..., description="food_id of the suggested substitute, e.g. 'P02'")
+    # Only these three fields are accepted, which bounds the payload size.
+    model_config = ConfigDict(extra="forbid")
+
+    # The IDs become part of Redis counter keys, so they are restricted to the
+    # food ID format (1-3 letters then 1-4 digits; real IDs look like 'P01').
+    # This keeps arbitrary text, separators and unbounded key growth out of
+    # the telemetry store (issue #9).
+    original_id: str = Field(
+        ..., max_length=8, pattern=FOOD_ID_PATTERN,
+        description="food_id of the original item, e.g. 'P01'",
+    )
+    substitute_id: str = Field(
+        ..., max_length=8, pattern=FOOD_ID_PATTERN,
+        description="food_id of the suggested substitute, e.g. 'P02'",
+    )
     accepted: bool = Field(..., description="true if the user accepted the swap, false if dismissed")
 
 
-@app.post("/swap-feedback")
+@app.post("/swap-feedback", response_model=schemas.SwapFeedbackResponse)
 async def swap_feedback(request: SwapFeedbackRequest):
     """
     Record a user's accept/dismiss decision on a suggested swap.
@@ -1154,7 +1271,7 @@ async def swap_feedback(request: SwapFeedbackRequest):
         f"m:swappair:{pair}:{outcome}",
     ]
     # Fire and forget — telemetry must never slow or fail the app.
-    asyncio.create_task(_pipeline([["INCR", k] for k in keys]))
+    record([["INCR", k] for k in keys])
 
     return {"status": "recorded", "outcome": outcome}
 
