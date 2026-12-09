@@ -76,7 +76,9 @@ BRANCH="data/feed-prices-$AS_OF"
 git fetch -q origin main
 git switch -q -c "$BRANCH" origin/main
 cp "$NEW" "$LIVE"
-git add "$LIVE"
+# Record this week's signal in the permanent evidence log (issue #18).
+"$PY" -B scripts/log_feed_signal.py --source "scripts/refresh_feed.sh"
+git add "$LIVE" backend/data/signals/pork_feed_signal_log.csv
 git commit -q -m "Refresh UK feed ingredient prices (AHDB, through $AS_OF)"
 git push -q -u origin "$BRANCH"
 gh pr create --base main --head "$BRANCH" \
