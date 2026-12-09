@@ -36,3 +36,23 @@ jobs:
 
       - name: Test (pytest)
         run: pytest
+
+  analysis:
+    # Re-runs the frozen backtest with the pinned analysis environment and
+    # fails if it no longer reproduces r=0.381, p=0.012, n=43 at 20 weeks.
+    name: analysis-backtest-reproduces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements-analysis.txt
+
+      - name: Install pinned analysis environment
+        run: pip install -r backend/requirements-analysis.txt
+
+      - name: Check the frozen backtest reproduces
+        run: python scripts/check_backtest.py
