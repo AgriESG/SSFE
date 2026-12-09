@@ -70,6 +70,28 @@ class HealthResponse(_Model):
     status: str
 
 
+class ReadinessCheck(_Model):
+    ok: bool
+    detail: Optional[str] = None
+
+
+class FeedFreshness(_Model):
+    as_of: Optional[str] = None
+    days_old: Optional[int] = None
+    stale: Optional[bool] = None
+
+
+class DataFreshness(_Model):
+    feed_prices: FeedFreshness
+    supply_balance_sheets_vintage: Optional[str] = None
+
+
+class ReadinessResponse(_Model):
+    ready: bool
+    checks: dict[str, ReadinessCheck]
+    freshness: Optional[DataFreshness] = None
+
+
 # -- /foods, /foods/{food_id}, /search-foods ----------------------------------
 
 class FoodListItem(_Model):
