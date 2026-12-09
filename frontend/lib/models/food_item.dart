@@ -47,6 +47,11 @@ class FoodItem {
   double get totalWater => waterPerKg * quantity;
   double get totalLand => landPerKg * quantity;
   double get totalPrice => pricePerKg * quantity;
+
+  /// False when no retailer price is known. The API reports a missing price
+  /// as null (older versions as 0.0); both arrive here as 0, and no real food
+  /// costs nothing, so 0 means "no price", never "free".
+  bool get hasPrice => pricePerKg > 0;
   double get totalProtein => proteinPerKg * quantity;
   double get totalCalories => caloriesPerKg * quantity;
   double get totalCarbs => carbsPerKg * quantity;

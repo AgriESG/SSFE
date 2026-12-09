@@ -623,6 +623,8 @@ class _BasketInputScreenState extends State<BasketInputScreen>
     if (_basket.isEmpty) return _buildEmptyBasket();
 
     final totalCost = _basket.fold(0.0, (sum, i) => sum + i.totalPrice);
+    final unpriced = _basket.where((i) => !i.hasPrice).length;
+    final priceNote = unpriced > 0 ? ' · $unpriced without a price' : '';
     final totalCarbon = _basket.fold(0.0, (sum, i) => sum + i.totalCarbon);
 
     return Container(
@@ -726,8 +728,8 @@ class _BasketInputScreenState extends State<BasketInputScreen>
               children: [
                 Text(
                   totalCost > 0
-                      ? '${_basket.length} ${_basket.length == 1 ? "item" : "items"} · £${totalCost.toStringAsFixed(2)} · ${totalCarbon.toStringAsFixed(1)} kg CO₂'
-                      : '${_basket.length} ${_basket.length == 1 ? "item" : "items"} selected',
+                      ? '${_basket.length} ${_basket.length == 1 ? "item" : "items"} · £${totalCost.toStringAsFixed(2)} · ${totalCarbon.toStringAsFixed(1)} kg CO₂$priceNote'
+                      : '${_basket.length} ${_basket.length == 1 ? "item" : "items"} selected$priceNote',
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
