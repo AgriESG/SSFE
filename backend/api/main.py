@@ -596,6 +596,7 @@ MAX_BASKET_ITEMS = 150
 MAX_ITEM_LENGTH = 100
 MAX_QUERY_LENGTH = 100
 MAX_PREFERENCES_BYTES = 4096
+STRING_PREFERENCE_KEYS = ("budget_preference", "sustainability_priority", "nutrition_goal")
 MAX_BODY_BYTES = 64 * 1024
 FOOD_ID_PATTERN = r"^[A-Za-z]{1,3}[0-9]{1,4}$"
 
@@ -617,6 +618,15 @@ class BasketRequest(BaseModel):
     def _bounded_preferences(cls, v):
         if v is not None and len(json.dumps(v)) > MAX_PREFERENCES_BYTES:
             raise ValueError(f"user_preferences must be at most {MAX_PREFERENCES_BYTES} bytes as JSON")
+        # The optimiser looks these up in its weight tables. A list or object
+        # raised TypeError (a 500), and any other non-string was silently
+        # replaced by the default (issue #56). Other keys the app sends, such
+        # as the allergies list, are not used for weighting and pass through.
+        for key in STRING_PREFERENCE_KEYS:
+            if v is not None and key in v and not isinstance(v[key], str):
+                raise ValueError(
+                    f"user_preferences.{key} must be a string, got {type(v[key]).__name__}"
+                )
         return v
 
 
