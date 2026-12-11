@@ -137,6 +137,8 @@ Three directories, deliberately separated.
 
 ### Data provenance
 
+**Data: AHDB, used for non-commercial testing; © AHDB.**
+
 Source market data is published by the Agriculture and Horticulture Development Board and remains AHDB's. Environmental footprint values derive from Poore and Nemecek (2018). Neither is redistributed by this repository beyond what is required to run and verify the system, and neither should be republished from it.
 
 ---
