@@ -6,6 +6,11 @@ API version reported at `/`.
 
 ## [Unreleased]
 
+### Changed
+- README describes the supply stability weight accurately: base 0.15,
+  normalised with the other three, so 0.1765 at default preferences and 0.12
+  to 0.2727 overall. Weights unchanged (#57).
+
 ## [0.3.7] - 2026-12-09
 
 Changes from the external technical review.
