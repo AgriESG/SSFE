@@ -6,6 +6,11 @@ API version reported at `/`.
 
 ## [Unreleased]
 
+### Changed
+- README documents how foods without a retailer price are scored (neutral
+  cost score 50) and how that affects cost deltas, ranking, rationales and
+  basket scores. Scoring unchanged (#58).
+
 ## [0.3.7] - 2026-12-09
 
 Changes from the external technical review.

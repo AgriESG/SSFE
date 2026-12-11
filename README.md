@@ -135,6 +135,16 @@ Three directories, deliberately separated.
 
 **`backend/data/validation`** holds frozen snapshots. These are not refreshed. Published statistics were computed against exactly these files, and refreshing them would silently break that correspondence.
 
+### Missing prices
+
+Retail prices are taken from Aldi, then ASDA, then Tesco. A zero or blank at a retailer means it has no price there. 27 of the 113 foods have no price at any of the three: eggs, 10 vegetables and 16 fruits. For these the API reports `price_per_kg_gbp: null` and `price_available: false`, never £0, and `/calculate-impact` lists them in `items_without_price`.
+
+Their cost score is not left empty, though. Cost scores scale price from £0 (score 0) to the most expensive priced food (score 100, currently £19.01/kg), so a higher cost score means more expensive. A food with no price gets the midpoint, 50. That is the same as assuming it costs £9.51/kg, which is more than 84% of priced foods cost. The 50 is used wherever a cost score is:
+
+- **Ranking.** A swap's `cost_delta` is the original's cost score minus the substitute's. It counts in both the Pareto filter and the preference-weighted ranking. Swapping from an unpriced food to a typically priced one scores as a cost saving (cauliflower to broccoli: +38.48). Swapping to an unpriced food usually scores as a cost increase (plums to peaches: −36.95). Between two unpriced foods, cost has no effect.
+- **What the user is told.** When either food in a swap is unpriced, the rationale makes no price claim and `cost_delta_gbp_per_kg` is `null`. A cost delta can therefore move a swap up or down the ranking without being stated.
+- **Basket scores.** `avg_cost_score` and `basket_score` include the 50s.
+
 ### Data provenance
 
 Source market data is published by the Agriculture and Horticulture Development Board and remains AHDB's. Environmental footprint values derive from Poore and Nemecek (2018). Neither is redistributed by this repository beyond what is required to run and verify the system, and neither should be republished from it.
