@@ -6,6 +6,11 @@ API version reported at `/`.
 
 ## [Unreleased]
 
+### Changed
+- README: current version v0.3.7, `/ready` in the endpoint table, Python and
+  Flutter versions filled in; a test keeps the version and endpoint table in
+  step with the app (#54).
+
 ## [0.3.7] - 2026-12-09
 
 Changes from the external technical review.
