@@ -11,6 +11,11 @@ API version reported at `/`.
   Flutter versions filled in; a test keeps the version and endpoint table in
   step with the app (#54).
 
+### Fixed
+- A non-string `budget_preference`, `sustainability_priority` or
+  `nutrition_goal` in `user_preferences` returns 422 naming the field, instead
+  of a 500 (lists, objects) or a silent default (numbers, booleans, null) (#56).
+
 ## [0.3.7] - 2026-12-09
 
 Changes from the external technical review.
