@@ -6,7 +6,7 @@ The supply stability objective is what distinguishes this from a carbon calculat
 
 - **Live API:** https://agriesg-api.onrender.com
 - **API docs:** https://agriesg-api.onrender.com/docs
-- **Current version:** v0.3.6
+- **Current version:** v0.3.7
 - **Client:** Flutter iOS app, TestFlight beta
 
 > The API runs on a free hosting tier that spins down when idle. The first request after a quiet period takes 30 to 50 seconds to wake. Everything after that is fast.
@@ -41,7 +41,7 @@ Two components sit alongside the pipeline:
 ```
 backend/
   api/
-    main.py               FastAPI app, 11 endpoints
+    main.py               FastAPI app, 12 public endpoints
     metrics.py            request counting and swap telemetry middleware
   engines/
     behavioural_realism.py
@@ -77,7 +77,10 @@ Runtime counters live in Redis, which is the one place persistence is genuinely 
 
 ## Running locally
 
-Requires Python [VERSION] and Flutter [VERSION].
+Requires Python 3.11 (the version CI and Render run; the frozen backtest in
+`backend/data/validation` needs 3.12 or later, see `requirements-analysis.txt`)
+and Flutter 3.38 or later with Dart 3.11.1 or later (`frontend/pubspec.lock`).
+Xcode Cloud builds with the current stable Flutter; local builds use 3.41.5.
 
 ```bash
 git clone git@github.com:AgriESG/SSFE.git
@@ -108,9 +111,10 @@ The frontend lives in `frontend/`. Run it with `flutter run` after `flutter pub 
 | Endpoint | Method | Purpose |
 |---|---|---|
 | `/health` | GET | Liveness check |
+| `/ready` | GET | Readiness: datasets loaded and data freshness; 503 if a required dataset is missing |
 | `/` | GET | Service root, returns version |
 | `/foods` | GET | Full catalogue with total count |
-| `/foods/{id}` | GET | Single food, nutrition, environment, price |
+| `/foods/{food_id}` | GET | Single food, nutrition, environment, price |
 | `/search-foods` | POST | Partial and case-insensitive name search |
 | `/calculate-impact` | POST | Basket impact scores |
 | `/optimise-basket` | POST | Ranked substitutions with rationales |
