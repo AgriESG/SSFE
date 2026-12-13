@@ -7,10 +7,6 @@ API version reported at `/`.
 ## [Unreleased]
 
 ### Changed
-- README: current version v0.3.7, `/ready` in the endpoint table, Python and
-  Flutter versions filled in; a test keeps the version and endpoint table in
-  step with the app (#54).
-
 ### Fixed
 - A non-string `budget_preference`, `sustainability_priority` or
   `nutrition_goal` in `user_preferences` returns 422 naming the field, instead
