@@ -247,6 +247,10 @@ NEUTRAL_EPSILON = 1e-3
 # supply_stability value returned by the optimiser.
 SUPPLY_RECONCILE_TOLERANCE = 0.02
 
+# Appended to the rationale when either food in a swap has no retailer price,
+# so cost was left out of that swap's comparison (issue #58).
+PRICE_UNAVAILABLE_NOTE = "Price unavailable, so cost was not compared."
+
 
 def normalise_role(raw: str) -> str:
     return ROLE_MAP.get(str(raw).strip().lower(), "other")
@@ -478,9 +482,8 @@ def build_rationale(
     # Signs follow the delta fields: positive is an improvement on that
     # dimension, negative a trade-off, so each figure reconciles directly.
     #
-    # When either food has no retailer price its cost score is the neutral
-    # default, so the cost delta measures nothing and no price claim is made.
-    # Text only: the ranking still uses the delta.
+    # When either food has no retailer price, cost was not compared (the
+    # optimiser leaves it out for that pair) and the rationale says so.
     if not prices_known:
         cost_d = 0.0
     parts = []
@@ -505,12 +508,14 @@ def build_rationale(
         rationale = "Swap for " + ", ".join(parts) + "."
         if tradeoffs:
             rationale += " Trade-off: " + ", ".join(tradeoffs) + "."
-        return rationale
+    elif tradeoffs:
+        rationale = "Ranked on balance despite " + ", ".join(tradeoffs) + "."
+    else:
+        rationale = "Marginal combined improvement."
 
-    if tradeoffs:
-        return "Ranked on balance despite " + ", ".join(tradeoffs) + "."
-
-    return "Marginal combined improvement."
+    if not prices_known:
+        rationale += " " + PRICE_UNAVAILABLE_NOTE
+    return rationale
 
 
 # ---------------------------------------------------------------------------
@@ -868,7 +873,11 @@ def optimise_basket(request: BasketRequest):
             sub_scores = score_food_row(sub_row, sub_price)
 
             # Objective deltas — all expressed as improvement (higher = better)
-            cost_delta      = round(orig_scores["cost"] - sub_scores["cost"], 2)
+            # With no price on either side the cost score is a placeholder, so
+            # cost is not compared for this pair (issue #58): the delta is 0
+            # and the optimiser leaves cost out of its dominance and ranking.
+            pair_priced     = orig_price is not None and sub_price is not None
+            cost_delta      = round(orig_scores["cost"] - sub_scores["cost"], 2) if pair_priced else 0.0
             nutrition_delta = round(sub_scores["nutrition"] - orig_scores["nutrition"], 2)
             env_delta       = round(orig_scores["env"] - sub_scores["env"], 2)
 
@@ -887,6 +896,7 @@ def optimise_basket(request: BasketRequest):
                 "role":           str(orig_row["role_norm"]),
                 "food_category":  get_supply_category(sub_row),
                 "cost_delta":     cost_delta,
+                "cost_known":     pair_priced,
                 "nutrition_delta": nutrition_delta,
                 "env_delta":      env_delta,
                 "human_flagged_low_realism": human_flagged,
@@ -1005,6 +1015,9 @@ def optimise_basket(request: BasketRequest):
             # fabricated zero.
             "carbon_delta_kg_per_kg": carbon_delta_kg,
             "cost_delta_gbp_per_kg":  cost_delta_gbp,
+            # False when either food has no price: cost was left out of this
+            # swap's comparison and cost_delta is 0 (issue #58).
+            "cost_compared":          bool(best.get("cost_known", True)),
         }
 
         substitutions.append(sub_entry)

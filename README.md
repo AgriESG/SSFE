@@ -139,6 +139,17 @@ Three directories, deliberately separated.
 
 **`backend/data/validation`** holds frozen snapshots. These are not refreshed. Published statistics were computed against exactly these files, and refreshing them would silently break that correspondence.
 
+### Missing prices
+
+Retail prices are taken from Aldi, then ASDA, then Tesco. A zero or blank at a retailer means it has no price there. 27 of the 113 foods have no price at any of the three: eggs, 10 vegetables and 16 fruits. For these the API reports `price_per_kg_gbp: null` and `price_available: false`, never £0, and `/calculate-impact` lists them in `items_without_price`.
+
+When either food in a swap has no price, cost is left out of that swap's comparison:
+
+- **Ranking.** The Pareto filter compares that candidate with the others on environment, nutrition and supply only. Its preference score uses the user's weights without cost, renormalised to sum to 1 (`weights_applied` shows them). Its `cost_delta` is 0.
+- **What the user is told.** The rationale ends "Price unavailable, so cost was not compared.", `cost_compared` is `false`, and `cost_delta_gbp_per_kg` is `null`.
+
+A food with no price still shows a cost score of 50, the midpoint of the 0 to 100 scale. That figure is a placeholder, not a measurement. Swaps no longer use it, but `/foods/{food_id}`, `/calculate-impact` and the basket `avg_cost_score` and `basket_score` still average it in.
+
 ### Data provenance
 
 **Data: AHDB, used for non-commercial testing; © AHDB.**

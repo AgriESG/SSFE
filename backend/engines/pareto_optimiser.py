@@ -86,6 +86,36 @@ NUTRITION_WEIGHTS = {
 # preferences, and ranges from 12% to 27% depending on user settings.
 SUPPLY_STABILITY_WEIGHT = 0.15
 
+# A candidate whose pair (original or substitute) has no retailer price
+# carries cost_known=False. Its cost_delta measures nothing, so cost is left
+# out of every comparison involving it, and its ranking weights are
+# renormalised over the remaining three objectives (issue #58).
+COST_OBJECTIVE = 'cost_delta'
+OBJECTIVES = ['cost_delta', 'nutrition_delta', 'env_delta', 'supply_stability']
+
+
+def cost_known(candidate: Dict) -> bool:
+    return candidate.get('cost_known', True)
+
+
+def comparable_objectives(candidate_a: Dict, candidate_b: Dict, objectives: List[str]) -> List[str]:
+    """Objectives on which both candidates have a measured value."""
+    if cost_known(candidate_a) and cost_known(candidate_b):
+        return objectives
+    return [obj for obj in objectives if obj != COST_OBJECTIVE]
+
+
+def weights_for_candidate(candidate: Dict, weights: Dict[str, float]) -> Dict[str, float]:
+    """The preference weights, without cost and renormalised when the
+    candidate's pair has no price."""
+    if cost_known(candidate) or COST_OBJECTIVE not in weights:
+        return weights
+    rest = {k: v for k, v in weights.items() if k != COST_OBJECTIVE}
+    total = sum(rest.values())
+    if total <= 0:
+        return rest
+    return {k: round(v / total, 4) for k, v in rest.items()}
+
 
 # ─────────────────────────────────────────────────────────────────
 # STAGE 1: Pareto Dominance Filter
@@ -109,7 +139,10 @@ def dominates(candidate_a: Dict, candidate_b: Dict, objectives: List[str]) -> bo
     candidate_a : substitution candidate dict with objective scores
     candidate_b : substitution candidate dict with objective scores
     objectives  : list of objective keys to compare (all higher = better)
+
+    Cost is skipped when either candidate has no price (see cost_known).
     """
+    objectives = comparable_objectives(candidate_a, candidate_b, objectives)
     at_least_as_good = all(
         candidate_a.get(obj, 0) >= candidate_b.get(obj, 0)
         for obj in objectives
@@ -260,10 +293,11 @@ def rank_pareto_front(
     scored = []
     for candidate in pareto_front:
         candidate = candidate.copy()
+        candidate_weights = weights_for_candidate(candidate, weights)
         candidate['preference_score'] = round(
-            score_candidate(candidate, weights), 4
+            score_candidate(candidate, candidate_weights), 4
         )
-        candidate['weights_applied'] = weights
+        candidate['weights_applied'] = candidate_weights
         scored.append(candidate)
 
     # Sort by preference score descending
@@ -315,7 +349,6 @@ def optimise_substitutions(
     }
     """
 
-    OBJECTIVES = ['cost_delta', 'nutrition_delta', 'env_delta', 'supply_stability']
 
     if not candidates:
         return {
@@ -360,7 +393,8 @@ def optimise_substitutions(
     # Return top N
     top_recommendations = ranked[:top_n]
 
-    # Extract weights for transparency (same for all candidates)
+    # Weights for transparency: the top recommendation's. They differ from
+    # the other candidates' only when its pair has no price (no cost weight).
     weights_applied = ranked[0]['weights_applied'] if ranked else {}
 
     return {
