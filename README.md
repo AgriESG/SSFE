@@ -143,11 +143,12 @@ Three directories, deliberately separated.
 
 Retail prices are taken from Aldi, then ASDA, then Tesco. A zero or blank at a retailer means it has no price there. 27 of the 113 foods have no price at any of the three: eggs, 10 vegetables and 16 fruits. For these the API reports `price_per_kg_gbp: null` and `price_available: false`, never £0, and `/calculate-impact` lists them in `items_without_price`.
 
-Their cost score is not left empty, though. Cost scores scale price from £0 (score 0) to the most expensive priced food (score 100, currently £19.01/kg), so a higher cost score means more expensive. A food with no price gets the midpoint, 50. That is the same as assuming it costs £9.51/kg, which is more than 84% of priced foods cost. The 50 is used wherever a cost score is:
+When either food in a swap has no price, cost is left out of that swap's comparison:
 
-- **Ranking.** A swap's `cost_delta` is the original's cost score minus the substitute's. It counts in both the Pareto filter and the preference-weighted ranking. Swapping from an unpriced food to a typically priced one scores as a cost saving (cauliflower to broccoli: +38.48). Swapping to an unpriced food usually scores as a cost increase (plums to peaches: −36.95). Between two unpriced foods, cost has no effect.
-- **What the user is told.** When either food in a swap is unpriced, the rationale makes no price claim and `cost_delta_gbp_per_kg` is `null`. A cost delta can therefore move a swap up or down the ranking without being stated.
-- **Basket scores.** `avg_cost_score` and `basket_score` include the 50s.
+- **Ranking.** The Pareto filter compares that candidate with the others on environment, nutrition and supply only. Its preference score uses the user's weights without cost, renormalised to sum to 1 (`weights_applied` shows them). Its `cost_delta` is 0.
+- **What the user is told.** The rationale ends "Price unavailable, so cost was not compared.", `cost_compared` is `false`, and `cost_delta_gbp_per_kg` is `null`.
+
+A food with no price still shows a cost score of 50, the midpoint of the 0 to 100 scale. That figure is a placeholder, not a measurement. Swaps no longer use it, but `/foods/{food_id}`, `/calculate-impact` and the basket `avg_cost_score` and `basket_score` still average it in.
 
 ### Data provenance
 

@@ -12,6 +12,13 @@ API version reported at `/`.
   `nutrition_goal` in `user_preferences` returns 422 naming the field, instead
   of a 500 (lists, objects) or a silent default (numbers, booleans, null) (#56).
 
+### Fixed
+- Swaps involving a food with no retailer price no longer rank on its
+  placeholder cost score (50, about £9.51/kg). Cost is left out of that pair's
+  comparison, the other weights are renormalised, the rationale says "Price
+  unavailable, so cost was not compared." and the new `cost_compared` field is
+  `false`. 21 of 364 checked top swaps change (#58).
+
 ## [0.3.7] - 2026-12-09
 
 Changes from the external technical review.

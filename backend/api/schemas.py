@@ -199,6 +199,7 @@ class Substitution(_Model):
     supply_influenced_rationale: bool
     carbon_delta_kg_per_kg: Optional[float] = None
     cost_delta_gbp_per_kg: Optional[float] = None
+    cost_compared: bool = True
 
 
 class SupplyPressureIndex(_Model):
