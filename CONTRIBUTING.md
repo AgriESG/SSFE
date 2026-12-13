@@ -2,8 +2,8 @@
 
 ## Ground rules
 
-- **Do not change** scoring logic, engine weights (supply stability: 0.15 base,
-  17.6 % applied at default preferences), the frozen backtest workbooks, or
+- **Do not change** scoring logic, engine weights (supply stability: 0.15 base;
+  0.1765 at default preferences; 0.12 to 0.27 across preferences), the frozen backtest workbooks, or
   anything in `backend/data/validation` without explicit approval from the
   maintainer. If a fix seems to need one of these, stop and ask on the issue.
 - Every change starts from an issue and lands through a pull request. `main` is
