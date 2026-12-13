@@ -26,6 +26,11 @@ API version reported at `/`.
   unavailable, so cost was not compared." and the new `cost_compared` field is
   `false`. 21 of 364 checked top swaps change (#58).
 
+### Removed
+- App: the Low Carb and High Fibre nutrition goals, which ranked exactly like
+  Balanced. Saved values load as Balanced; the API still accepts both from
+  older builds. iOS build 12 (#55).
+
 ## [0.3.7] - 2026-12-09
 
 Changes from the external technical review.

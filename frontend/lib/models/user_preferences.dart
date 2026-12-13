@@ -9,7 +9,10 @@ enum BudgetPreference { low, medium, high }
 
 enum SustainabilityPriority { low, medium, high }
 
-enum NutritionGoal { balanced, highProtein, lowCarb, highFibre }
+// lowCarb and highFibre were removed (issue #55): the optimiser has no
+// carbohydrate measure and no fibre-specific weighting, so both ranked exactly
+// like balanced. A saved value from an older build loads as balanced.
+enum NutritionGoal { balanced, highProtein }
 
 /// How much depth the app surfaces for agricultural/optimiser data —
 /// UK supply pressure, crop provenance, Pareto ranking, and weighting.
@@ -82,10 +85,6 @@ class UserPreferences {
         return 'Balanced';
       case NutritionGoal.highProtein:
         return 'High Protein';
-      case NutritionGoal.lowCarb:
-        return 'Low Carb';
-      case NutritionGoal.highFibre:
-        return 'High Fibre';
     }
   }
 

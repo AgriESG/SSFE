@@ -32,7 +32,7 @@ def test_engine_keys_and_other_preferences_pass_through():
 
 
 def test_every_app_goal_maps_to_a_known_engine_goal():
-    app_goals = ["balanced", "highProtein", "lowCarb", "highFibre"]  # Dart NutritionGoal enum
+    app_goals = ["balanced", "highProtein", "lowCarb", "highFibre"]  # incl. goals builds <= 11 send
     for goal in app_goals:
         mapped = normalise_preferences({"nutrition_goal": goal})["nutrition_goal"]
         assert mapped in {"balanced", "high_protein", "weight_loss", "muscle_gain"}

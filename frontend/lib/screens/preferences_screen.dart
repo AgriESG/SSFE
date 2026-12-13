@@ -178,7 +178,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                   setState(() => _prefs.nutritionGoal = v);
                   _markChanged();
                 },
-                ['Balanced', 'High Protein', 'Low Carb', 'High Fibre'],
+                ['Balanced', 'High Protein'],
               ),
               const SizedBox(height: 24),
 

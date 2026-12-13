@@ -470,8 +470,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           final labels = {
             NutritionGoal.balanced: 'Balanced',
             NutritionGoal.highProtein: 'High Protein',
-            NutritionGoal.lowCarb: 'Low Carb',
-            NutritionGoal.highFibre: 'High Fibre',
           };
           return GestureDetector(
             onTap: () => setState(() => _preferences.nutritionGoal = goal),
