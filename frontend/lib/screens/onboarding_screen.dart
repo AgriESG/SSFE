@@ -37,7 +37,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     'Broccoli',
     'Spinach',
     'Chickpeas',
-    'Beans',
+    beansDislikeLabel,
     'Oats',
   ];
 
@@ -374,6 +374,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ),
               );
             }).toList(),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            allergyLabelNote,
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.4),
           ),
           const SizedBox(height: 24),
           const Text(

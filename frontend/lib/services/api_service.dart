@@ -72,6 +72,10 @@ class ApiOptimisationResult {
   /// Which UK crops the basket rests on. Null when the API did not return it.
   final ApiCropProvenance? cropProvenance;
 
+  /// Basket items for which every listed swap broke the user's diet,
+  /// allergies or dislikes, so none was offered (issue #64).
+  final List<String> itemsWithoutSuitableSwap;
+
   ApiOptimisationResult({
     required this.optimisedBasket,
     required this.substitutions,
@@ -81,6 +85,7 @@ class ApiOptimisationResult {
     this.supplyInfluencedCount = 0,
     this.feedCostPressure = const {},
     this.cropProvenance,
+    this.itemsWithoutSuitableSwap = const [],
   });
 }
 
@@ -582,6 +587,12 @@ class ApiService {
           ? ApiCropProvenance.fromJson(
               data['crop_provenance'] as Map<String, dynamic>)
           : null,
+      itemsWithoutSuitableSwap:
+          (data['items_without_suitable_swap'] as List? ?? [])
+              .whereType<Map>()
+              .map((i) => (i['food_name'] ?? '').toString())
+              .where((n) => n.isNotEmpty)
+              .toList(),
     );
   }
 

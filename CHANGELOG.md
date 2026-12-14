@@ -12,6 +12,9 @@ API version reported at `/`.
   `data/reference/food_dietary_tags.csv`; `items_without_suitable_swap` and
   `dietary_restrictions_applied` in `/optimise-basket`; unknown values return
   422 (#64).
+- App (build 12): "No swap fits your diet and allergies" for items with no
+  suitable swap; a note wherever allergies are set to always check product
+  labels; the Beans dislike relabelled "Beans (kidney, baked, etc.)" (#64).
 
 ### Changed
 ### Fixed

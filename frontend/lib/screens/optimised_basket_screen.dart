@@ -452,6 +452,8 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
               const SizedBox(height: 20),
             ],
             if (result.substitutions.isEmpty) _buildNoSwaps(),
+            if (result.itemsWithoutSuitableSwap.isNotEmpty)
+              _buildNoSuitableSwap(result.itemsWithoutSuitableSwap),
             SectionHeader(
               title: 'Your Optimised Basket',
               subtitle:
@@ -558,6 +560,36 @@ class _OptimisedBasketScreenState extends State<OptimisedBasketScreen>
             'No alternative beat what you already have on price, carbon, '
             'nutrition and UK supply together.',
             style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Items whose every listed swap broke the user's diet, allergies or
+  // dislikes. Said plainly, so a missing swap is not read as "nothing better".
+  Widget _buildNoSuitableSwap(List<String> names) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.warning.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.warning.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'No swap fits your diet and allergies',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '${names.join(', ')}: every alternative we have breaks your diet, '
+            'allergies or dislikes, so we have not suggested one.',
+            style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
           ),
         ],
       ),
