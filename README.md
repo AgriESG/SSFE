@@ -6,7 +6,7 @@ The supply stability objective is what distinguishes this from a carbon calculat
 
 - **Live API:** https://agriesg-api.onrender.com
 - **API docs:** https://agriesg-api.onrender.com/docs
-- **Current version:** v0.3.7
+- **Current version:** v0.3.8
 - **Client:** Flutter iOS app, TestFlight beta
 
 > The API runs on a free hosting tier that spins down when idle. The first request after a quiet period takes 30 to 50 seconds to wake. Everything after that is fast.
