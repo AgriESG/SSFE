@@ -226,6 +226,24 @@ class CropProvenance(_Model):
     supply_categories: list[str]
 
 
+class ExcludedCounts(_Model):
+    diet: int
+    allergy: int
+    dislike: int
+
+
+class ItemWithoutSuitableSwap(_Model):
+    food_id: str
+    food_name: str
+    excluded: ExcludedCounts
+
+
+class DietaryRestrictions(_Model):
+    diet_type: str
+    allergens: list[str]
+    disliked_foods: list[str]
+
+
 class OptimiseBasketResponse(_Model):
     before: BasketSummary
     after: BasketSummary
@@ -233,6 +251,8 @@ class OptimiseBasketResponse(_Model):
     substitutions: list[Substitution]
     items_scored: int
     substitutions_found: int
+    items_without_suitable_swap: list[ItemWithoutSuitableSwap] = []
+    dietary_restrictions_applied: Optional[DietaryRestrictions] = None
     not_found: list[str]
     resolved_items: list[ResolvedItem]
     unmatched: list[UnmatchedItem]

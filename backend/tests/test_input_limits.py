@@ -51,7 +51,7 @@ def test_preferences_too_large():
 def test_typical_app_preferences_are_accepted():
     prefs = {"diet_type": "omnivore", "budget_preference": "medium",
              "sustainability_priority": "medium", "nutrition_goal": "balanced",
-             "allergies": ["nuts"], "dislikes": ["kale"], "household_size": 2}
+             "allergies": ["Nuts"], "dislikes": ["Broccoli"], "household_size": 2}
     r = client.post("/optimise-basket", json={"basket": ["D01"], "user_preferences": prefs})
     assert r.status_code == 200
 

@@ -93,3 +93,110 @@ def load_dietary_tags(food_ids, path: str = None) -> dict:
             f"missing {sorted(missing)}, unknown {sorted(extra)}"
         )
     return tags
+
+
+# ---------------------------------------------------------------------------
+# User restrictions
+#
+# The app sends its display labels. Each maps explicitly to tags or food ids;
+# anything unrecognised is rejected by the API (422), so an allergy can never
+# be silently ignored. Allergy values may also be the allergen names above.
+# ---------------------------------------------------------------------------
+
+# Foods each diet may be offered, by the food's own diet tag.
+DIET_ALLOWS = {
+    "vegan":       {"vegan"},
+    "vegetarian":  {"vegan", "vegetarian"},
+    "pescatarian": {"vegan", "vegetarian", "pescatarian"},
+    "omnivore":    set(DIETS),
+}
+
+ALLERGY_LABELS = {
+    "dairy":              {"milk"},
+    "lactose intolerant": {"milk"},
+    "gluten":             {"cereals_containing_gluten"},
+    "nuts":               {"tree_nuts", "peanuts"},
+    "soy":                {"soya"},
+    "eggs":               {"eggs"},
+    "shellfish":          {"crustaceans", "molluscs"},
+    "fish":               {"fish"},
+    **{a: {a} for a in UK_ALLERGENS},
+}
+
+# "Beans" means kidney and baked beans, not green beans. Builds up to 11 send
+# "Beans"; build 12 sends the clarified label.
+DISLIKE_LABELS = {
+    "tofu":                        {"P13", "P14"},
+    "mushrooms":                   {"V14"},
+    "lentils":                     {"P15"},
+    "broccoli":                    {"V05"},
+    "spinach":                     {"V07"},
+    "chickpeas":                   {"P16"},
+    "beans":                       {"P17", "P18"},
+    "beans (kidney, baked, etc.)": {"P17", "P18"},
+    "oats":                        {"C05", "D14"},
+}
+
+
+@dataclass(frozen=True)
+class Restrictions:
+    diet: str = "omnivore"
+    allergens: frozenset = frozenset()
+    disliked_foods: frozenset = frozenset()
+
+    @property
+    def active(self) -> bool:
+        return self.diet != "omnivore" or bool(self.allergens) or bool(self.disliked_foods)
+
+
+def _key(label: str) -> str:
+    return " ".join(label.split()).lower()
+
+
+def restriction_errors(prefs: dict) -> list:
+    """Problems with diet_type, allergies and dislikes in user_preferences."""
+    errors = []
+    diet = prefs.get("diet_type")
+    if diet is not None and (not isinstance(diet, str) or diet not in DIETS):
+        errors.append(f"user_preferences.diet_type must be one of {', '.join(DIETS)}")
+    for field, known in (("allergies", ALLERGY_LABELS), ("dislikes", DISLIKE_LABELS)):
+        values = prefs.get(field)
+        if values is None:
+            continue
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            errors.append(f"user_preferences.{field} must be a list of strings")
+            continue
+        unknown = [v for v in values if _key(v) not in known]
+        if unknown:
+            errors.append(f"user_preferences.{field} has unrecognised values: {', '.join(unknown)}")
+    return errors
+
+
+def parse_restrictions(prefs: dict) -> Restrictions:
+    """Restrictions from validated user_preferences (see restriction_errors)."""
+    allergens = set()
+    for label in prefs.get("allergies") or []:
+        allergens |= ALLERGY_LABELS[_key(label)]
+    disliked = set()
+    for label in prefs.get("dislikes") or []:
+        disliked |= DISLIKE_LABELS[_key(label)]
+    return Restrictions(
+        diet=prefs.get("diet_type") or "omnivore",
+        allergens=frozenset(allergens),
+        disliked_foods=frozenset(disliked),
+    )
+
+
+def exclusion_reason(food_id: str, restrictions: Restrictions, tags: dict):
+    """'diet', 'allergy' or 'dislike' if the food must not be offered, else None.
+    A food with no tags is excluded: unknown is never treated as safe."""
+    t = tags.get(str(food_id))
+    if t is None:
+        return "diet"
+    if t.diet not in DIET_ALLOWS[restrictions.diet]:
+        return "diet"
+    if t.allergens & restrictions.allergens:
+        return "allergy"
+    if str(food_id) in restrictions.disliked_foods:
+        return "dislike"
+    return None

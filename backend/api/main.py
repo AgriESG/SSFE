@@ -140,6 +140,9 @@ from typing import Annotated, Optional
 
 from services.data_loader import load_food_data
 from services.food_resolver import FoodResolver
+from services.dietary import (
+    exclusion_reason, load_dietary_tags, parse_restrictions, restriction_errors,
+)
 from api import schemas
 from engines.supply_pressure import (
     get_supply_pressure_index,
@@ -297,10 +300,12 @@ _food_lookup: dict = {}
 _supply_pressure: dict = {}
 _feed_series = None
 _resolver: Optional[FoodResolver] = None
+_dietary_tags: dict = {}
 
 
 def get_data():
     global _foods, _subs, _prices, _score_bounds, _food_lookup, _supply_pressure, _feed_series, _resolver
+    global _dietary_tags
 
     if _foods is None:
         _foods, _subs, _prices = load_food_data()
@@ -308,6 +313,8 @@ def get_data():
         _foods["role_norm"] = _foods["Role"].apply(normalise_role)
         _foods["name_lower"] = _foods["Food_name"].str.strip().str.lower()
         _resolver = FoodResolver(list(zip(_foods["food_id"], _foods["Food_name"])))
+        # Diet and allergen tags (issue #64). Raises if any food is untagged.
+        _dietary_tags = load_dietary_tags(_foods["food_id"])
 
         # Best price per kg: Aldi -> ASDA -> Tesco
         # A 0 in a retailer column means "no price at that retailer", not
@@ -632,6 +639,12 @@ class BasketRequest(BaseModel):
                 raise ValueError(
                     f"user_preferences.{key} must be a string, got {type(v[key]).__name__}"
                 )
+        # Diet, allergies and dislikes filter swaps (issue #64). An unknown
+        # value is rejected rather than ignored, so no allergy is dropped.
+        if v is not None:
+            errors = restriction_errors(v)
+            if errors:
+                raise ValueError("; ".join(errors))
         return v
 
 
@@ -804,6 +817,8 @@ def optimise_basket(request: BasketRequest):
 
     foods, subs, prices = get_data()
     prefs = normalise_preferences(request.user_preferences or {})
+    restrictions = parse_restrictions(prefs)
+    items_without_suitable_swap = []
 
     # Resolve basket items: exact food_id, or a high-confidence name match.
     # Ambiguous or unknown names are reported, never scored as another food.
@@ -904,6 +919,26 @@ def optimise_basket(request: BasketRequest):
                 "_orig_scores":   orig_scores,
                 "_sub_scores":    sub_scores,
             })
+
+        # ── STAGE 0: Diet, allergy and dislike filter (issue #64) ───────────
+        # A hard filter before any scoring, so no later stage (including the
+        # realism fallback below) can bring an excluded food back.
+        if raw_candidates and restrictions.active:
+            excluded = {"diet": 0, "allergy": 0, "dislike": 0}
+            suitable = []
+            for cand in raw_candidates:
+                reason = exclusion_reason(cand["substitute_id"], restrictions, _dietary_tags)
+                if reason:
+                    excluded[reason] += 1
+                else:
+                    suitable.append(cand)
+            if not suitable:
+                items_without_suitable_swap.append({
+                    "food_id":   str(fid),
+                    "food_name": str(orig_row["Food_name"]),
+                    "excluded":  excluded,
+                })
+            raw_candidates = suitable
 
         if not raw_candidates:
             continue
@@ -1165,6 +1200,12 @@ def optimise_basket(request: BasketRequest):
         "substitutions":       substitutions,
         "items_scored":        len(resolved_ids),
         "substitutions_found": len(substitutions),
+        "items_without_suitable_swap": items_without_suitable_swap,
+        "dietary_restrictions_applied": {
+            "diet_type":      restrictions.diet,
+            "allergens":      sorted(restrictions.allergens),
+            "disliked_foods": sorted(restrictions.disliked_foods),
+        },
         "not_found":           not_found,
         "resolved_items":      resolved,
         "unmatched":           unmatched,
