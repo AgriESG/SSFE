@@ -39,7 +39,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
     'Broccoli',
     'Spinach',
     'Chickpeas',
-    'Beans',
+    beansDislikeLabel,
     'Oats',
   ];
 
@@ -178,7 +178,7 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                   setState(() => _prefs.nutritionGoal = v);
                   _markChanged();
                 },
-                ['Balanced', 'High Protein', 'Low Carb', 'High Fibre'],
+                ['Balanced', 'High Protein'],
               ),
               const SizedBox(height: 24),
 
@@ -211,6 +211,11 @@ class _PreferencesScreenState extends State<PreferencesScreen>
                 _allergyOptions,
                 _prefs.allergies,
                 AppColors.error,
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                allergyLabelNote,
+                style: TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.4),
               ),
               const SizedBox(height: 24),
 

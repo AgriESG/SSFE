@@ -1,3 +1,11 @@
+/// The "Beans" dislike covers kidney and baked beans, not green beans
+/// (issue #64). Builds up to 11 saved it as plain "Beans".
+const String beansDislikeLabel = 'Beans (kidney, baked, etc.)';
+
+/// Shown wherever allergies are set.
+const String allergyLabelNote =
+    "Always check product labels. AgriESG suggestions don't replace allergy advice.";
+
 enum DietType {
   omnivore,
   pescatarian,
@@ -9,7 +17,10 @@ enum BudgetPreference { low, medium, high }
 
 enum SustainabilityPriority { low, medium, high }
 
-enum NutritionGoal { balanced, highProtein, lowCarb, highFibre }
+// lowCarb and highFibre were removed (issue #55): the optimiser has no
+// carbohydrate measure and no fibre-specific weighting, so both ranked exactly
+// like balanced. A saved value from an older build loads as balanced.
+enum NutritionGoal { balanced, highProtein }
 
 /// How much depth the app surfaces for agricultural/optimiser data —
 /// UK supply pressure, crop provenance, Pareto ranking, and weighting.
@@ -82,10 +93,6 @@ class UserPreferences {
         return 'Balanced';
       case NutritionGoal.highProtein:
         return 'High Protein';
-      case NutritionGoal.lowCarb:
-        return 'Low Carb';
-      case NutritionGoal.highFibre:
-        return 'High Fibre';
     }
   }
 
@@ -115,7 +122,11 @@ class UserPreferences {
           orElse: () => DietType.omnivore,
         ),
         allergies: (j['allergies'] as List? ?? []).map((e) => e.toString()).toList(),
-        dislikes: (j['dislikes'] as List? ?? []).map((e) => e.toString()).toList(),
+        dislikes: (j['dislikes'] as List? ?? [])
+            .map((e) => e.toString())
+            .map((d) => d == 'Beans' ? beansDislikeLabel : d)
+            .toSet()
+            .toList(),
         budgetPreference: BudgetPreference.values.firstWhere(
           (v) => v.name == j['budgetPreference'],
           orElse: () => BudgetPreference.medium,

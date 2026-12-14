@@ -37,7 +37,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     'Broccoli',
     'Spinach',
     'Chickpeas',
-    'Beans',
+    beansDislikeLabel,
     'Oats',
   ];
 
@@ -375,6 +375,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               );
             }).toList(),
           ),
+          const SizedBox(height: 10),
+          const Text(
+            allergyLabelNote,
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.4),
+          ),
           const SizedBox(height: 24),
           const Text(
             'FOOD DISLIKES',
@@ -470,8 +475,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           final labels = {
             NutritionGoal.balanced: 'Balanced',
             NutritionGoal.highProtein: 'High Protein',
-            NutritionGoal.lowCarb: 'Low Carb',
-            NutritionGoal.highFibre: 'High Fibre',
           };
           return GestureDetector(
             onTap: () => setState(() => _preferences.nutritionGoal = goal),

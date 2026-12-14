@@ -557,8 +557,9 @@ def score_food_row(food_row: pd.Series, price_per_kg: Optional[float]) -> dict:
 # The app sends Dart enum names; the optimiser expects its own keys (issue #41).
 # Only exact equivalents are translated. The optimiser has no carbohydrate
 # measure, and fibre already counts in the nutrition score, so lowCarb and
-# highFibre have no honest equivalent and deliberately rank as "balanced"
-# (the optimiser's default) until a product decision defines them.
+# highFibre have no honest equivalent and rank as "balanced". The app stopped
+# offering both from build 12 (issue #55); the aliases stay so builds up to 11,
+# which can still send them, keep working.
 NUTRITION_GOAL_ALIASES = {
     "highProtein": "high_protein",
     "lowCarb": "balanced",

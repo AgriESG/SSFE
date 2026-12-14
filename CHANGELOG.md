@@ -12,6 +12,9 @@ API version reported at `/`.
   `data/reference/food_dietary_tags.csv`; `items_without_suitable_swap` and
   `dietary_restrictions_applied` in `/optimise-basket`; unknown values return
   422 (#64).
+- App (build 12): "No swap fits your diet and allergies" for items with no
+  suitable swap; a note wherever allergies are set to always check product
+  labels; the Beans dislike relabelled "Beans (kidney, baked, etc.)" (#64).
 
 ### Changed
 ### Fixed
@@ -25,6 +28,11 @@ API version reported at `/`.
   comparison, the other weights are renormalised, the rationale says "Price
   unavailable, so cost was not compared." and the new `cost_compared` field is
   `false`. 21 of 364 checked top swaps change (#58).
+
+### Removed
+- App: the Low Carb and High Fibre nutrition goals, which ranked exactly like
+  Balanced. Saved values load as Balanced; the API still accepts both from
+  older builds. iOS build 12 (#55).
 
 ## [0.3.7] - 2026-12-09
 
