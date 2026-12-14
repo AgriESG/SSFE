@@ -1,7 +1,7 @@
 """
 AgriESG — FastAPI Backend
 Food Optimisation Engine API
-Version: 0.3.7
+Version: 0.3.8
 
 WHAT CHANGED FROM 0.3.5:
 --------------------------
@@ -165,7 +165,7 @@ from api.metrics import RequestCounterMiddleware, record, router as metrics_rout
 app = FastAPI(
     title="AgriESG Food Optimisation API",
     description="Multi-objective food basket optimisation: cost, nutrition, environment, supply stability.",
-    version="0.3.7",
+    version="0.3.8",
 )
 
 # CORS (issue #8). Only browsers enforce CORS; the iOS/Android app, Swagger
@@ -672,7 +672,7 @@ _BASKET_ERRORS = {
 
 @app.get("/", response_model=schemas.RootResponse)
 def root():
-    return {"message": "AgriESG Food Optimisation API", "version": "0.3.7"}
+    return {"message": "AgriESG Food Optimisation API", "version": "0.3.8"}
 
 
 @app.get("/health", response_model=schemas.HealthResponse)
@@ -1239,7 +1239,7 @@ def optimise_basket(request: BasketRequest):
             # the basket actually contains that category.
             "supply_categories": sorted(foods_by_category),
         },
-        "engine_version": "0.3.7",
+        "engine_version": "0.3.8",
     }
 
 

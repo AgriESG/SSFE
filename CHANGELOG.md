@@ -6,21 +6,34 @@ API version reported at `/`.
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-14
+
+Fixes from the AI-assisted source review, diet and allergy filtering, and iOS
+build 12.
+
 ### Added
-- Swaps respect diet type, allergies (UK 14 major allergens) and dislikes.
-  Diet and allergen tags for every food in
-  `data/reference/food_dietary_tags.csv`; `items_without_suitable_swap` and
-  `dietary_restrictions_applied` in `/optimise-basket`; unknown values return
-  422 (#64).
-- App (build 12): "No swap fits your diet and allergies" for items with no
-  suitable swap; a note wherever allergies are set to always check product
-  labels; the Beans dislike relabelled "Beans (kidney, baked, etc.)" (#64).
+- Swaps respect diet type, allergies and dislikes. Every food is tagged with
+  the most restrictive diet it fits and its allergens from the UK's 14 major
+  allergens in `data/reference/food_dietary_tags.csv`, reviewed against UK
+  supermarket labels ("may contain" counts as contains). `/optimise-basket`
+  filters candidates before scoring, lists items left without a swap in
+  `items_without_suitable_swap`, echoes `dietary_restrictions_applied`, and
+  returns 422 for unrecognised diet, allergy or dislike values (#64, #65, #66).
+- App (build 12): "No swap fits your diet and allergies" for those items; a
+  note wherever allergies are set: "Always check product labels. AgriESG
+  suggestions don't replace allergy advice." (#64, #63).
+- README section on missing prices (#58).
 
 ### Changed
-### Fixed
-- A non-string `budget_preference`, `sustainability_priority` or
-  `nutrition_goal` in `user_preferences` returns 422 naming the field, instead
-  of a 500 (lists, objects) or a silent default (numbers, booleans, null) (#56).
+- README: current version, `/ready` in the endpoint table, `/foods/{food_id}`
+  route name, and the Python 3.11 and Flutter 3.38+ requirements; a test keeps
+  the version and endpoint table in step with the app (#54).
+- README and CONTRIBUTING describe the supply stability weight accurately:
+  0.15 base; 0.1765 at default preferences; 0.12 to 0.27 across preferences.
+  Weights unchanged (#57).
+- App: the "Beans" dislike is "Beans (kidney, baked, etc.)" and never covered
+  green beans; saved values migrate (#64).
+- README: AHDB source note (#52).
 
 ### Fixed
 - Swaps involving a food with no retailer price no longer rank on its
@@ -28,11 +41,14 @@ API version reported at `/`.
   comparison, the other weights are renormalised, the rationale says "Price
   unavailable, so cost was not compared." and the new `cost_compared` field is
   `false`. 21 of 364 checked top swaps change (#58).
+- A non-string `budget_preference`, `sustainability_priority` or
+  `nutrition_goal` in `user_preferences` returns 422 naming the field, instead
+  of a 500 (lists, objects) or a silent default (numbers, booleans, null) (#56).
 
 ### Removed
 - App: the Low Carb and High Fibre nutrition goals, which ranked exactly like
   Balanced. Saved values load as Balanced; the API still accepts both from
-  older builds. iOS build 12 (#55).
+  older builds (#55).
 
 ## [0.3.7] - 2026-12-09
 
