@@ -6,6 +6,13 @@ API version reported at `/`.
 
 ## [Unreleased]
 
+### Added
+- Swaps respect diet type, allergies (UK 14 major allergens) and dislikes.
+  Diet and allergen tags for every food in
+  `data/reference/food_dietary_tags.csv`; `items_without_suitable_swap` and
+  `dietary_restrictions_applied` in `/optimise-basket`; unknown values return
+  422 (#64).
+
 ### Changed
 ### Fixed
 - A non-string `budget_preference`, `sustainability_priority` or

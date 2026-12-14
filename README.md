@@ -125,6 +125,8 @@ The frontend lives in `frontend/`. Run it with `flutter run` after `flutter pub 
 
 `/metrics-internal` is not public and requires the `X-Metrics-Token` header.
 
+`/optimise-basket` never offers a swap that breaks `user_preferences.diet_type` (vegan, vegetarian, pescatarian or omnivore), contains an allergen named in `allergies`, or is in `dislikes`. Each food's diet and its allergens from the UK's 14 major allergens are in `backend/data/reference/food_dietary_tags.csv`; when a tag was uncertain the food is tagged, so it is excluded rather than offered. The filter runs before any scoring. An item left with no suitable swap is listed in `items_without_suitable_swap` with how many candidates each restriction removed, and `dietary_restrictions_applied` echoes what was applied. Unrecognised diet, allergy or dislike values return 422, so no allergy is ever ignored silently. Suggestions are not allergy advice: always check product labels.
+
 Empty baskets return 400. Unknown food codes are reported in a `not_found` list rather than failing the request. Malformed payloads return 422.
 
 ---
