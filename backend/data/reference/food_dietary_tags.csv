@@ -1,0 +1,115 @@
+# Reviewed by Esther Olusola on 2026-12-14 against UK supermarket labels; 'may contain' treated as contains.
+food_id,food_name,retailer_product_name,diet,allergens,check_first,notes
+D01,"Milk (whole, 3.25% fat)",British Whole Milk,vegetarian,milk,,
+D02,"Milk (reduced fat, 2%) [Semi-Skimmed]",British Semi-Skimmed Milk,vegetarian,milk,,
+D03,Milk (fat free / skimmed),British Skimmed Milk,vegetarian,milk,,
+D04,"Greek Yoghurt (plain, full fat)",Greek Style Yoghurt,vegetarian,milk,,
+D05,Greek Yoghurt (low-fat),Fat Free Greek Style Yoghurt,vegetarian,milk,,
+D06,Natural Yoghurt (whole milk),Natural Yoghurt,vegetarian,milk,,
+D07,Flavoured Yoghurt (whole milk),Strawberry Yoghurt,omnivore,milk,diet,Some flavoured yoghurts contain gelatine; tagged omnivore until the product is checked.
+D08,Skyr Yoghurt (nonfat),Skyr Natural Yoghurt,vegetarian,milk,,
+D09,Cheddar Cheese (full fat),British Mature Cheddar,vegetarian,milk,,Vegetarian rennet (label checked).
+D10,Cheddar Cheese (reduced fat),Lighter Mature Cheddar,vegetarian,milk,,Vegetarian rennet (label checked).
+D11,Mozzarella (whole milk),Mozzarella,vegetarian,milk,,Vegetarian rennet (label checked).
+D12,Cottage Cheese (low-fat),Low Fat Cottage Cheese,vegetarian,milk,,Vegetarian rennet (label checked).
+D13,Cream Cheese (full fat),Soft Cheese Full Fat,vegetarian,milk,,Vegetarian rennet (label checked).
+D14,Soy Milk (unsweetened) [Oat Milk also available],Unsweetened Soya Milk,vegan,soya;cereals_containing_gluten,cereals_containing_gluten,Row also covers oat milk ('Oat Milk also available'); oats count as a gluten cereal in UK labelling.
+P01,"Chicken Breast (skinless, boneless)",British Chicken Breast Fillets,omnivore,,,
+P02,"Chicken Thighs (skinless, boneless)",British Chicken Thigh Fillets,omnivore,,,
+P03,Minced beef (20% fat),British Beef Mince 20% Fat,omnivore,,,
+P04,Lean minced beef (10% fat),British Lean Beef Mince 5% Fat,omnivore,,,
+P05,Pork Loin Chops [Center Cut],British Pork Loin Chops,omnivore,,,
+P06,Pork Mince,British Pork Mince,omnivore,,,
+P07,Lamb (mince),British Lamb Mince,omnivore,,,
+P08,Turkey Breast,British Turkey Breast Steaks,omnivore,,,
+P09,Eggs (whole),British Free Range Eggs,vegetarian,eggs,,
+P10,Salmon (fresh),Scottish Salmon Fillets,pescatarian,fish,,
+P11,Tuna (canned in water),Tuna Chunks in Spring Water,pescatarian,fish,,
+P12,Prawns,Cooked King Prawns,pescatarian,crustaceans;sulphites,sulphites,Some cooked or frozen prawns contain sulphite preservative.
+P13,Tofu (firm),Firm Tofu,vegan,soya,,
+P14,Tofu (soft),Silken Tofu,vegan,soya,,
+P15,Lentils (dried),Red Lentils,vegan,cereals_containing_gluten,cereals_containing_gluten,Dried lentils often carry a 'may contain gluten' warning.
+P16,Chickpeas (dried),Chickpeas,vegan,,,No gluten (label checked).
+P17,Kidney Beans,Kidney Beans in Water,vegan,,,
+P18,Baked Beans (canned),Baked Beans,vegan,,,No gluten (label checked).
+P19,Peanut Butter,Smooth Peanut Butter,vegan,peanuts;tree_nuts,tree_nuts,Often made where tree nuts are handled ('may contain').
+P20,Mixed Nuts,Mixed Nuts,vegan,tree_nuts;peanuts,,Mixed nuts commonly include peanuts.
+P22,Almonds,Whole Almonds,vegan,tree_nuts;peanuts,peanuts,Often packed where peanuts are handled ('may contain').
+P23,Walnuts,Walnut Halves,vegan,tree_nuts;peanuts,peanuts,Often packed where peanuts are handled ('may contain').
+P24,Cashews,Cashew Nuts,vegan,tree_nuts;peanuts,peanuts,Often packed where peanuts are handled ('may contain').
+P25,Hazelnuts,Whole Hazelnuts,vegan,tree_nuts;peanuts,peanuts,Often packed where peanuts are handled ('may contain').
+P26,"Cod (fresh, raw)",Cod Fillets,pescatarian,fish,,
+P27,"Haddock (fresh, raw)",Haddock Fillets,pescatarian,fish,,
+P28,"Mackerel (fresh, raw)",Scottish Mackerel Fillets,pescatarian,fish,,
+P29,"Tilapia (fresh, raw)",Tilapia Fillets,pescatarian,fish,,
+C01,White Rice,Easy Cook Long Grain White Rice,vegan,,,
+C02,Brown Rice,Wholegrain Brown Rice,vegan,,,
+C03,White Bread,White Bread,vegetarian,cereals_containing_gluten;soya;sesame;milk,soya;sesame;milk;diet,UK bread often contains soya flour and may contain sesame; some loaves contain milk. Tagged vegetarian until the product is checked.
+C04,Wholemeal Bread,Wholemeal Bread,vegetarian,cereals_containing_gluten;soya;sesame;milk,soya;sesame;milk;diet,UK bread often contains soya flour and may contain sesame; some loaves contain milk. Tagged vegetarian until the product is checked.
+C05,Oats (rolled),Rolled Porridge Oats,vegan,cereals_containing_gluten,,Oats count as a gluten cereal in UK labelling.
+C06,Potatoes,White Potatoes,vegan,,,
+C07,Sweet Potatoes,Sweet Potatoes,vegan,,,
+C08,Barley (hulled),Pearl Barley,vegan,cereals_containing_gluten,,
+C09,Bulgur Wheat,Bulgur Wheat,vegan,cereals_containing_gluten,,
+C10,Sweetcorn [Maize/Corn],Sweetcorn,vegan,,,
+C11,Whole Wheat Flour,Wholemeal Plain Flour,vegan,cereals_containing_gluten,,
+C12,Rice (short grain),Short Grain Rice,vegan,,,
+V01,Carrots,Carrots,vegan,,,
+V02,Beetroot (raw) [Cooked also available],Raw Beetroot,vegan,,,
+V03,Onions,Brown Onions,vegan,,,
+V04,Tomatoes,Cherry Tomatoes,vegan,,,
+V05,Broccoli,Broccoli,vegan,,,
+V06,Cauliflower,Cauliflower,vegan,,,
+V07,Spinach,Baby Spinach,vegan,,,
+V08,Kale,Kale,vegan,,,
+V09,Cabbage,Savoy Cabbage,vegan,,,
+V10,Lettuce,Iceberg Lettuce,vegan,,,
+V11,Cucumber,Cucumber,vegan,,,
+V12,Courgette,Courgettes,vegan,,,
+V13,Peppers,Mixed Peppers,vegan,,,
+V14,Mushrooms,Closed Cup Mushrooms,vegan,,,
+V15,Green Beans,Fine Green Beans,vegan,,,
+V16,Peas (green),Frozen Peas,vegan,,,
+V17,Brussels Sprouts,Brussels Sprouts,vegan,,,
+V18,Celery,Celery,vegan,celery,,
+V19,Asparagus,Asparagus Tips,vegan,,,
+V20,Butternut Squash,Butternut Squash,vegan,,,
+V21,Pumpkin (raw),Pumpkin,vegan,,,
+V23,Celeriac,Celeriac,vegan,celery,,Celeriac is covered by the UK celery allergen.
+F01,Apples,Gala Apples,vegan,,,
+F02,Bananas,Bananas,vegan,,,
+F03,Oranges,Easy Peel Oranges,vegan,,,
+F04,Pears,Conference Pears,vegan,,,
+F05,Strawberries,Strawberries,vegan,,,
+F06,Blueberries,Blueberries,vegan,,,
+F07,Grapes,Seedless White Grapes,vegan,,,
+F08,Pineapple,Pineapple,vegan,,,
+F09,Mango,Mango,vegan,,,
+F10,Kiwi,Kiwi Fruit,vegan,,,
+F11,Watermelon,Watermelon,vegan,,,
+F12,Melon (cantaloupe),Cantaloupe Melon,vegan,,,
+F13,Lemons,Lemons,vegan,,,
+F14,Limes,Limes,vegan,,,
+F15,Peaches,Peaches,vegan,,,
+F16,Plums,Plums,vegan,,,
+F17,Cherries,Cherries,vegan,,,
+F18,Apricots,Apricots,vegan,,,
+F19,Pomegranate,Pomegranate,vegan,,,
+F20,Grapefruit,Grapefruit,vegan,,,
+F21,Avocado,Avocados,vegan,,,
+F22,Raspberries,Raspberries,vegan,,,
+F23,Blackberries,Blackberries,vegan,,,
+P32,Back Bacon,British Back Bacon Rashers,omnivore,,,"Cured with nitrites, not sulphites."
+P33,Pork Sausages,British Pork Sausages,omnivore,cereals_containing_gluten;sulphites;celery;mustard,celery;mustard,UK sausages usually contain wheat rusk and sulphite preservative; seasonings may contain celery or mustard.
+C13,Pasta (dried),Dried Fusilli Pasta,vegan,cereals_containing_gluten,,"Dried durum pasta, no egg (label checked)."
+C14,Wholewheat Pasta (dried),Wholewheat Fusilli Pasta,vegan,cereals_containing_gluten,,"Dried durum pasta, no egg (label checked)."
+C15,Couscous (dried),Dried Couscous,vegan,cereals_containing_gluten,,
+V24,Chopped Tomatoes (tinned),Chopped Tomatoes in Juice,vegan,,,
+P34,Lamb Chops,Lamb Loin Chops,omnivore,,,
+P35,Lamb Whole Leg,Whole Leg of Lamb,omnivore,,,
+P36,Beef Braising / Diced,Diced Braising Steak,omnivore,,,
+P37,Beef Rump Steak,Beef Rump Steak,omnivore,,,
+P38,Beef Roasting Joint,Beef Topside Roasting Joint,omnivore,,,
+P39,Pork Shoulder (boneless),Pork Shoulder Joint,omnivore,,,
+P40,Pork Belly Slices,Pork Belly Slices,omnivore,,,
+P41,Pork Loin Steaks,Pork Loin Steaks,omnivore,,,
