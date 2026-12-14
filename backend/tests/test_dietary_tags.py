@@ -69,3 +69,28 @@ def _write(tmp_path, rows):
 def test_loader_rejects_bad_tables(tmp_path, rows, message):
     with pytest.raises(ValueError, match=message):
         load_dietary_tags(["X1", "X2"], _write(tmp_path, rows))
+
+
+def test_table_records_its_review():
+    from services.dietary import TAGS_RELATIVE_PATH
+    from pathlib import Path
+    first = (Path(__file__).resolve().parents[1] / TAGS_RELATIVE_PATH).read_text().splitlines()[0]
+    assert first.startswith("# Reviewed by")
+    assert "'may contain' treated as contains" in first
+
+
+def test_reviewed_corrections(tags):
+    for fid in ("D09", "D10", "D11", "D12", "D13"):
+        assert tags[fid].diet == "vegetarian", fid
+    for fid in ("C13", "C14"):
+        assert "eggs" not in tags[fid].allergens
+    for fid in ("P16", "P18"):
+        assert "cereals_containing_gluten" not in tags[fid].allergens
+    assert "cereals_containing_gluten" in tags["P15"].allergens  # lentils: may contain
+
+
+def test_loader_skips_note_lines(tmp_path):
+    path = tmp_path / "tags.csv"
+    path.write_text("# a note\nfood_id,food_name,retailer_product_name,diet,allergens,check_first,notes\n"
+                    "X1,a,a,vegan,,,\n")
+    assert load_dietary_tags(["X1"], str(path))["X1"].diet == "vegan"

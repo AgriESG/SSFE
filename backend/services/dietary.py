@@ -8,7 +8,9 @@ each one is a reviewable line in a diff. Rules for the table:
   pescatarian or omnivore.
 - allergens use the UK's 14 major allergens (names below). When a tag is
   uncertain the food is tagged anyway, so it is excluded rather than offered;
-  check_first lists those uncertain tags (or "diet") for human review.
+  check_first lists the tags that were uncertain in the draft (or "diet").
+- "may contain" counts as contains.
+- Lines starting with # are notes (the review record) and are skipped.
 
 Loading fails loudly if any food has no row, a row names an unknown food, or
 a tag is not one of the known values. A missing or misspelt tag must never
@@ -63,7 +65,8 @@ def load_dietary_tags(food_ids, path: str = None) -> dict:
 
     tags = {}
     with open(path, newline="", encoding="utf-8") as fh:
-        for line, row in enumerate(csv.DictReader(fh), start=2):
+        lines = [ln for ln in fh if not ln.startswith("#")]
+        for line, row in enumerate(csv.DictReader(lines), start=2):
             fid = row["food_id"].strip()
             if fid in tags:
                 raise ValueError(f"{path}:{line}: duplicate row for {fid}")
